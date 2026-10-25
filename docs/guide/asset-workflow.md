@@ -584,10 +584,10 @@ Not yet run: this graph itself, so whether a queue that runs Krea, then the
 
 ## moss_workflow.json
 
-::: tip Status: built and checked by the builder on 2026-10-24; its Concept graph run on its own; the graph itself not queued
+::: tip Status: checked in the editor on 2026-10-24 for seven combinations of stages; its Concept graph run on its own; the graph itself not queued
 `txt2img_moss.json`, the base graph of Stage 1, ran on the reference machine on
-2026-10-24. The graph itself has not been queued, and it was not driven in the
-editor the way the two graphs above were. The figures are under Measured below.
+2026-10-24. The graph itself has not been queued. The figures are under
+Measured below.
 :::
 
 The image and video half of the pipeline, as `krea_workflow.json` is, with
@@ -672,11 +672,21 @@ in (ComfyUI 0.30.2):
   `scripts/build_asset_workflow.py --check`: 69 nodes, 85 links, 6 groups,
   every value back on its name, and the rebuild left `asset_workflow.json` and
   `krea_workflow.json` byte for byte as they were.
+- It was opened in the editor (frontend 1.47.12) in a fresh tab, so no relay
+  from another graph was running, and its panel driven through its own widgets
+  for seven combinations of stages: Concept alone, Concept and Edit, Concept,
+  Edit and Animate, Your image and Edit, Edit alone, Animate alone, and Concept
+  and Animate. The prompt each would send was captured with the submit call
+  stubbed. In all seven every link resolved inside the prompt; Edit and Animate
+  read the stage above that was on, or their picker when none was; a picker was
+  in the prompt only when its stage was on with nothing above it; and
+  `scripts/validate_workflows.py` complained only of the Any Switch's numbered
+  inputs and the pickers' `refresh`, as for the two graphs above. The nodes the
+  server would run came to 20 for Concept alone, 33 with Edit and 50 with
+  Animate too.
 
-Not yet done: opening this graph in the editor and capturing the prompt each
-combination of stages would send, as was done for the two graphs above, and
-queueing the graph itself, so whether a queue that runs MOSS, then the 19.0GB
-edit model, then Wan, fits the 31 GB host is not known.
+Not yet run: this graph itself, so whether a queue that runs MOSS, then the
+19.0GB edit model, then Wan, fits the 31 GB host is not known.
 
 ## complete_workflow.json
 
