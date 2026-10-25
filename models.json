@@ -31,6 +31,7 @@
     "qwen_rapid": "Phr00t's Qwen-Image-Edit Rapid AIO for complete_workflow.json: the v19 SFW checkpoint with its text encoder and VAE merged in (~26GB), the v18 SFW Q4_K GGUF (~12GB), which reuses the qwen group's text encoder and VAE, and the Anything2Real LoRA, which is fetched only with --accept-noncommercial. Licences unsettled: see --licenses",
     "wan_i2v": "WAN 2.2 image-to-video 14B for complete_workflow.json's video group: the high- and low-noise fp8 experts, the umT5 text encoder, the 2.1 VAE and the lightx2v 4-step LoRAs, ~35GB. Apache-2.0",
     "krea2": "Krea 2 Turbo text-to-image for txt2img_krea2.json, txt2img_krea2_style.json and krea_workflow.json: the int8 ConvRot weights, the Qwen3-VL 4B text encoder, ostris's style reference LoRA and the Qwen VAE, ~18GB. Krea 2 Community License: commercial use, outputs included, only while company revenue is under $1M a year, and Krea may end it on 30 days' notice: see --licenses. krea_workflow.json's Edit and Animate stages also need qwen_edit, the qwen group's text encoder and wan_i2v",
+    "moss": "MOSS-Image SFT, OpenMOSS's 5B text-to-image model, for txt2img_moss.json: the bf16 transformer from OpenMOSS's own repository, the Qwen3.5 9B text encoder in int8 ConvRot and Black Forest Labs' small FLUX.2 VAE, ~20GB. Apache-2.0, weights and code alike. Loaded by the official MOSS-Image node pack, which the image carries from 0.1.12",
     "music": "ACE-Step 1.5 turbo text-to-music, ~10GB. MIT, and its model card allows commercial use of the music it makes"
   },
   "models": [
@@ -714,6 +715,47 @@
       "license_url": "https://huggingface.co/Qwen/Qwen-Image",
       "commercial": "yes",
       "note": "The same file as the qwen group's Qwen-Image VAE: both SHA-256 a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f (the Hub's LFS id for Comfy-Org/Krea-2, and sha256sum of the qwen group's copy, 2026-10-10). Listed here so --group krea2 is complete on its own; with the qwen group fetched it is already present."
+    },
+    {
+      "name": "MOSS-Image SFT transformer (bf16, OpenMOSS's own layout)",
+      "group": "moss",
+      "kind": "snapshot",
+      "repo": "OpenMOSS-Team/MOSS-Image-SFT",
+      "dest": "diffusion_models/MOSS-Image-SFT",
+      "include": [
+        "transformer/"
+      ],
+      "exclude": [
+        "transformer/pipeline_moss_image.py"
+      ],
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/blob/main/LICENSE",
+      "commercial": "yes",
+      "note": "The transformer folder of OpenMOSS's own repository, 10.2 GB in bf16 over three shards, loaded by the node pack's MOSS-Image HF DiT node from /app/models/diffusion_models/MOSS-Image-SFT. Read 2026-10-24 in the SFT model card at f972bd4: 'The model weights and bundled inference code are released under the Apache License, Version 2.0', with the Apache text as its LICENSE file. The pack's single-file loader wants its own export of this layout, with the q, k and v projections apart; Comfy-Org's repacks fuse them into proj.qkv for ComfyUI's native implementation, so on 2026-10-24 their 5.4 GB int8 repack loaded with every layers.N.proj.q, k and v reported missing and failed in the first forward. The repository's copy of pipeline_moss_image.py is left out: the pack does not run it. Run 2026-10-24 on the reference 16 GB card, image 0.1.11 with the pack copied in: loaded whole (9,693.73 MB in the server log) and txt2img_moss.json made its 864x1152 image in 84.9 s, 50 steps at 1.57 s each, VRAM peaking at 11,208 MiB."
+    },
+    {
+      "name": "Qwen3.5 9B text encoder (int8 ConvRot, for MOSS-Image)",
+      "group": "moss",
+      "kind": "file",
+      "repo": "Comfy-Org/MOSS-Image",
+      "file": "text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "dest": "text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE",
+      "commercial": "yes",
+      "note": "MOSS-Image's text encoder is a stock Qwen3.5-9B: the SFT repository's text_encoder/config.json names Qwen3_5Model with a hidden size of 4096 and 32 layers (read 2026-10-24), and Qwen/Qwen3.5-9B ships the Apache License 2.0 as its LICENSE file. This is Comfy-Org's int8 ConvRot build of it, 9.75 GB, loaded by the node pack's MOSS-Image Load Qwen3.5, which wraps the prompt in a Qwen chat turn. The 7.34 GB w4a8 GPTQ build in the same repository is tagged asym_w4a8_int8, a format ComfyUI v0.30.2 does not implement, and the bf16 build is 19.3 GB, more than the 16 GB card. Loaded whole on the reference card, 8,061.21 MB in the server log, and unloaded again before the DiT loads (2026-10-24)."
+    },
+    {
+      "name": "FLUX.2 VAE with the small decoder (for MOSS-Image)",
+      "group": "moss",
+      "kind": "file",
+      "repo": "Comfy-Org/MOSS-Image",
+      "file": "vae/flux2-vae_small.safetensors",
+      "dest": "vae/flux2-vae_small.safetensors",
+      "license": "Apache-2.0",
+      "license_url": "https://huggingface.co/black-forest-labs/FLUX.2-small-decoder",
+      "commercial": "yes",
+      "note": "Black Forest Labs' FLUX.2 autoencoder with its distilled small decoder, 96, 192, 384 and 384 channels against the full decoder's 128, 256, 512 and 512, the configuration the SFT repository's own vae/config.json declares. BFL's model card, read 2026-10-24: 'This model is licensed under the https://www.apache.org/licenses/LICENSE-2.0'; their flux2 repository says of the whole family that 'The autoencoder is released under Apache 2.0', while FLUX.2 [dev] itself is not. Loaded by ComfyUI's own VAELoader: v0.30.2 detects it as a 128-channel, 16x latent, checked by encoding and decoding through it (2026-10-24). SHA-256 d8d52ba036475f5fb07c8b435e176d3d97ebfa82f0d1a1c317f9cc1e25bd013b (sha256sum of the download, 2026-10-24)."
     }
   ]
 }

@@ -135,6 +135,37 @@ ModelSamplingFlux's width and height should match the latent's.
 More references go in image2 and image3 on the Prompt node.
 
 Needs:  scripts/fetch_models.py --download --group krea2""",
+    "txt2img_moss": """CONCEPT WITH TEXT IN IT -- MOSS-Image SFT, 50 steps (85s measured)
+
+Apache-2.0 end to end: weights, text encoder, VAE and node pack.  No
+revenue cap, no territory clause, nothing to review before an image
+ships.
+
+What it is for: rendered text and layout.  Put the sign, the label or
+the poster copy in double quotes inside the prompt and it is drawn as
+written, English or Chinese; a line break in the prompt is a line
+break in the picture.  To place things in boxes, the prompt can be
+the JSON layout that OpenMOSS's USERGUIDE.md describes.
+
+Sentences work, and so do tag sequences in OpenMOSS's order: quality,
+score, meta, year, character, series, artist, general.  Do not be
+brief: cfg 3 is their setting for a long prompt, and a short one
+wants more, up to 6.  The negative holds the tags they recommend, and
+it steers, because cfg is above 1.
+
+Shift 5 comes from the ModelSamplingSD3 node, and the skip-layer node
+must stay after it.  Skipping layer 22 on the negative pass is their
+recommendation; 24 and 26 also work, and none at all looks more
+photographic but can lose detail.  Change the seed in KSampler to
+reroll.
+
+On the 16 GB card, 864x1152 took 84.9 s with every load included,
+the 50 steps at 1.57 s each, and peaked at 11,208 MiB (2026-10-24).
+The DiT is read from OpenMOSS's own transformer folder, in bf16, by
+the HF DiT node: Comfy-Org's single-file repacks fuse q, k and v
+for ComfyUI's native model and this pack cannot read them.
+
+Needs:  scripts/fetch_models.py --download --group moss""",
     "img_edit_qwen": """CHARACTER EDIT -- Qwen-Image-Edit 2509
 
 Load the image to change in LoadImage, then say what to change in the

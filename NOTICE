@@ -71,6 +71,11 @@ is stated rather than guessed.
   Comfyui-QwenEditUtils      Apache-2.0
     https://github.com/lrzjason/Comfyui-QwenEditUtils
 
+  moss-image                 Apache-2.0
+    https://github.com/OpenMOSS/MOSS-Image, folder comfyui/moss-image
+    OpenMOSS's loader nodes for MOSS-Image. Its loaders.py is modified for
+    ComfyUI v0.30.2 by scripts/patch_nodes.py and carries a notice saying so.
+
   comfyui_controlnet_aux     Apache-2.0, for the pack's own code
     https://github.com/Fannovel16/comfyui_controlnet_aux
     NOT in the image: the container fetches it from GitHub at start-up.

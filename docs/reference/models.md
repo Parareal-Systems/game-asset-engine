@@ -38,6 +38,7 @@ node an hour later.
 | `qwen_rapid` | For `complete_workflow.json`: Phr00t's Qwen-Image-Edit Rapid AIO merge and a GGUF quant of it, the Anything2Real LoRA and the DWPose weights. Licences unsettled, and Anything2Real needs `--accept-noncommercial` | ~40GB |
 | `wan_i2v` | Wan 2.2 image to video 14B, both experts in fp8, with its text encoder, VAE and 4 step LoRAs. Apache 2.0 | ~35GB |
 | `krea2` | Krea 2 Turbo, text to image, for `txt2img_krea2.json`, `txt2img_krea2_style.json` and `krea_workflow.json`: the int8 weights, the Qwen3-VL 4B encoder, a style reference LoRA and the Qwen VAE. Free for commercial use only under 1 million dollars of company revenue a year, outputs included | ~18GB |
+| `moss` | MOSS-Image SFT, text to image, for `txt2img_moss.json`: the bf16 transformer from OpenMOSS's own repository, the Qwen3.5 9B encoder in int8 and the FLUX.2 VAE with the small decoder. Apache 2.0, all three. Rendered text and layout control are what OpenMOSS built it for | ~20GB |
 | `hunyuan` | Hunyuan3D 2.1 shape generation and texturing. Best meshes. Territory limited licence | ~24GB |
 | `instantmesh` | Zero123++ multiview into InstantMesh | ~10GB |
 | `trellis` | TRELLIS image to 3D, both branches | ~9GB |

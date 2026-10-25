@@ -491,6 +491,7 @@ This is a separate question from the model weights, and easy to mix up with them
 | cg-image-filter | Apache-2.0 |
 | ComfyUI-GGUF | Apache-2.0 |
 | Comfyui-QwenEditUtils | Apache-2.0 |
+| moss-image (OpenMOSS's MOSS-Image loaders) | Apache-2.0. Two lines of its `loaders.py` are changed for ComfyUI v0.30.2 by `scripts/patch_nodes.py`, with a change notice at the top of the file |
 | comfyui_controlnet_aux | Apache-2.0 for the pack. **Its DWPose and OpenPose folders carry CMU's OpenPose licence, non-commercial research use only** |
 | Blender / bpy | GPL-2.0-or-later |
 | nvdiffrast 0.3.3 | **NVIDIA Source Code License, research and evaluation use only** |

@@ -40,6 +40,10 @@ capability comes from other people's work. Here is whose.
   Apache-2.0. Loads quantised diffusion models.
 - **[Comfyui-QwenEditUtils](https://github.com/lrzjason/Comfyui-QwenEditUtils)**
   by lrzjason. Apache-2.0. A Qwen edit encoder with its own resizing.
+- **[moss-image](https://github.com/OpenMOSS/MOSS-Image/tree/main/comfyui/moss-image)**
+  by OpenMOSS. Apache-2.0. Their own loader nodes for MOSS-Image, carried because
+  the ComfyUI pinned here predates its native support; `scripts/patch_nodes.py`
+  changes two lines of it for that ComfyUI and says so in the file.
 
 And **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** by comfyanonymous,
 which all of the above extends.
@@ -65,6 +69,10 @@ which all of the above extends.
   style reference** LoRA by ostris. Krea 2 Community License: free for
   commercial use only under 1 million dollars of company revenue a year,
   outputs included; see the licensing guide.
+- **MOSS-Image SFT** by OpenMOSS, with Alibaba's **Qwen3.5-9B** as its text
+  encoder and Black Forest Labs' **FLUX.2 VAE** with their small decoder, those
+  two from Comfy-Org's ComfyUI repack. Apache 2.0, all three. Text to image,
+  with rendered text and layout control.
 - **DWPose** by IDEA Research, with **YOLOX** by Megvii. Apache 2.0.
 - **Stable Diffusion XL** and **SD 1.5** by Stability AI.
 - **InstantMesh**, **Zero123++**, **MV-Adapter**, **Unique3D**, **CharacterGen**,

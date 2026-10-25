@@ -49,6 +49,7 @@ means it is silently reverted next time anyone runs the builder.
 | `txt2img_sdxl.json` | The older SDXL path. Weaker prompt adherence, photographic look |
 | `txt2img_krea2.json` | Prompt to concept image with Krea 2 Turbo, 8 steps, guidance 1.0, so no negative prompt. 864x1152 in 22.3 s on the 16 GB card, one image at a time: 1104x1472, or two at once, ran out of memory. Free for commercial use only under 1 million dollars of company revenue a year, outputs included: see [licensing](/guide/licensing#krea-2). Needs the `krea2` weight group |
 | `txt2img_krea2_style.json` | The same, painted in the style of a reference image through ostris's style reference LoRA. A style match, not an edit. Ran out of memory on the 16 GB card at 864x1152 and 672x896. Same licence. Needs the `krea2` weight group |
+| `txt2img_moss.json` | Prompt to concept image with MOSS-Image SFT, 50 steps, guidance 3.0, negative prompt honoured. Built for rendered text and layout: copy quoted in the prompt is drawn as written, English or Chinese, and a JSON of boxes can be the prompt. 864x1152 in 84.9 s on the 16 GB card, loads included, peaking at 11,208 MiB. Apache 2.0: the weights, the encoder, the VAE and the node pack alike. Needs the `moss` weight group |
 | `img_edit_qwen.json` | Change part of an existing image |
 | `img_refine_sdxl.json` | Refine pass over an image |
 | `img2mesh_hunyuan3d21.json` | Image to mesh, shape only. Best geometry. Removes the background itself. Territory limited licence |
