@@ -565,11 +565,13 @@ background itself, so it needs no cut-out.
 
 If you would rather track as little of this as possible:
 
-**Qwen-Image or SDXL, then TRELLIS, then decimate, then mesh2motion, then its CC0
-clips.**
+**Qwen-Image, MOSS-Image or SDXL, then TRELLIS, then decimate, then mesh2motion,
+then its CC0 clips.**
 
-Qwen-Image is Apache-2.0, TRELLIS is MIT, and the clips are CC0. No territory
-clause, no revenue cap, no user threshold on any of them.
+Qwen-Image and MOSS-Image SFT are Apache-2.0, TRELLIS is MIT, and the clips are
+CC0. No territory clause, no revenue cap, no user threshold on any of them.
+`moss_workflow.json`, the image and video pipeline graph on MOSS-Image, is
+Apache-2.0 in every stage.
 
 This route ends with an untextured mesh. The only texture graph that ships,
 `mesh_texture_hunyuan3d21.json`, runs Hunyuan3D 2.1 and brings the territory

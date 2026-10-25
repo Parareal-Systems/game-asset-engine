@@ -167,9 +167,9 @@ Converted graphs are generated. Edit the API JSON and re-run the converter,
 unless you are crafting in the editor, in which case save from ComfyUI and it
 lands in the same folder.
 
-## Three graphs made for the editor
+## Four graphs made for the editor
 
-Three graphs in `workflows/default/workflows/` have no API version, because they
+Four graphs in `workflows/default/workflows/` have no API version, because they
 are built for the editor and lean on node packs that do their work in the
 browser: rgthree's stage panels, relays and switches, and Use Everywhere.
 
@@ -186,12 +186,16 @@ browser: rgthree's stage panels, relays and switches, and Use Everywhere.
   open edit or image-to-video model. The same builder makes it, with the same
   panels, pickers and pauses. Krea 2's licence is free for commercial use only
   under 1 million dollars of company revenue a year.
+- `moss_workflow.json` is that half again with MOSS-Image SFT painting the
+  concept, for rendered text and layout, then the same Qwen-Image-Edit 2509 and
+  Wan 2.2 stages. The same builder makes it, and every stage of it is
+  Apache-2.0.
 - `complete_workflow.json` is the owner's image and video graph on the Rapid AIO
   merge and Wan 2.2, and the one editor graph that is built by hand. Its weights
   are the `qwen_rapid` and `wan_i2v` groups. Some of those weights, and its Pose
   Transfer flow, are not cleared for commercial use.
 
-[The whole pipeline in one graph](/guide/asset-workflow) covers all three.
+[The whole pipeline in one graph](/guide/asset-workflow) covers all four.
 
 ## Export format
 

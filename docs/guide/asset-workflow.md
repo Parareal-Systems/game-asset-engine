@@ -21,8 +21,8 @@ by the owner, and the prompt for each of its seven flows was captured and checke
 the same way; it has not been run here.
 :::
 
-Three graphs are made for the editor rather than for `run_workflow.py`, and all
-three open from the sidebar under **Workflows**:
+Four graphs are made for the editor rather than for `run_workflow.py`, and all
+four open from the sidebar under **Workflows**:
 
 - **`asset_workflow.json`** is the pipeline in one graph: the prompts at the
   top, panels that switch stages on and off, one at a time for alternatives, a
@@ -33,6 +33,10 @@ three open from the sidebar under **Workflows**:
   Qwen-Image-Edit 2509 and Wan 2.2. Same panels, pickers and pauses. Krea 2's
   licence is free for commercial use only under 1 million dollars of company
   revenue a year: see [below](#krea-workflow-json).
+- **`moss_workflow.json`** is that half again with MOSS-Image SFT painting the
+  concept, OpenMOSS's text-to-image model for rendered text and layout, then
+  the same Qwen-Image-Edit 2509 and Wan 2.2 stages. Every stage of it is
+  Apache-2.0: see [below](#moss-workflow-json).
 - **`complete_workflow.json`** is the owner's image and video graph on Phr00t's
   Qwen-Image-Edit Rapid AIO merge and Wan 2.2, one flow at a time off a shared
   image and prompt.
@@ -315,8 +319,9 @@ scripts/build_presets.py
 scripts/build_asset_workflow.py --check
 ```
 
-The same command rebuilds [`krea_workflow.json`](#krea-workflow-json);
-`--graph asset_workflow` builds this one alone.
+The same command rebuilds [`krea_workflow.json`](#krea-workflow-json) and
+[`moss_workflow.json`](#moss-workflow-json); `--graph asset_workflow` builds
+this one alone.
 
 It needs a running server, because the order of every node's values in the
 editor's format is only knowable from `/object_info`, as for
@@ -576,6 +581,102 @@ On 2026-10-10, in the packaged container on image 0.1.10 (ComfyUI 0.30.2):
 
 Not yet run: this graph itself, so whether a queue that runs Krea, then the
 19.0GB edit model, then Wan, fits the 31 GB host.
+
+## moss_workflow.json
+
+::: tip Status: built and checked by the builder on 2026-10-24; its Concept graph run on its own; the graph itself not queued
+`txt2img_moss.json`, the base graph of Stage 1, ran on the reference machine on
+2026-10-24. The graph itself has not been queued, and it was not driven in the
+editor the way the two graphs above were. The figures are under Measured below.
+:::
+
+The image and video half of the pipeline, as `krea_workflow.json` is, with
+MOSS-Image SFT painting the concept: OpenMOSS's 5B text-to-image model, whose
+strengths are rendered text, English and Chinese, and layout control. OpenMOSS
+publishes no model for editing or for image to video, so the Edit and Animate
+stages are the ones in `asset_workflow.json`.
+
+| Stage | Base graph | Does |
+|---|---|---|
+| 0. Your image | none | Starts from concept art you already have |
+| 1. Concept | `txt2img_moss.json` | MOSS-Image SFT, 50 steps at cfg 3, from the prompt. Copy in double quotes is drawn as written |
+| 2. Edit | `img_edit_qwen.json` | Qwen-Image-Edit 2509 |
+| 3. Animate | `img2video_wan22.json` | Wan 2.2, five seconds at 480x640 |
+
+It works as `asset_workflow.json` does: **Prompt** feeds Stage 1, **Edit
+instruction** Stage 2 and **Motion prompt** Stage 3. One **Stages** panel
+switches the four stages, and only Concept is on when the graph opens. Each
+stage takes its input from the nearest stage above it that is on, a stage with a
+stage below it on pauses for you to [pick a take](#picking-a-take), and the
+**Stage inputs** row holds a picker for Edit and one for Animate. **Takes**
+opens at 1: one MOSS image at 864x1152 peaked at 11,208 MiB of the card's
+16,066, and two at once are not measured. Stage 1's negative prompt stays in
+the stage, holding the tags OpenMOSS recommends, and it steers, because cfg is
+3. No loader is shared between the three stages, so the graph has no Models
+group and no Use Everywhere node: every wire is drawn. Stage images save to the
+top of `output/` as `moss_<stage>_NNNNN_.png`, and the video under
+`output/video/`. Its node ids start at 30000 and its link ids at 300000, a range
+no other graph here uses.
+
+### What it needs
+
+Image 0.1.12 is the first to carry it, its base graph and OpenMOSS's loader
+pack, `moss-image`, which the Concept stage needs and no earlier image has; an
+editor volume from an older image gains the two graphs on the first start,
+since their names are new. The weights:
+
+```sh
+scripts/fetch_models.py --download --group moss --group qwen_edit --group qwen --group wan_i2v
+```
+
+`moss` is about 20GB by file size: the bf16 transformer folder from OpenMOSS's
+own repository (10.2GB), Comfy-Org's int8 ConvRot Qwen3.5 9B encoder (9.7GB)
+and the FLUX.2 VAE with the small decoder (0.25GB). Edit needs `qwen_edit` and
+the `qwen` group's text encoder, and Animate `wan_i2v`. The packaged container
+fetches them itself on boot with `ASSET_ENGINE_FETCH_MODELS=1` and
+`ASSET_ENGINE_FETCH_GROUPS` naming the groups
+([running the image](/guide/running-the-image)).
+
+### Licences
+
+Every stage is Apache-2.0: MOSS-Image SFT ("The model weights and bundled
+inference code are released under the Apache License, Version 2.0", its model
+card, read 2026-10-24), Alibaba's Qwen3.5-9B, Black Forest Labs' FLUX.2 VAE
+with the small decoder, OpenMOSS's loader nodes, Qwen-Image-Edit 2509 and Wan
+2.2. No revenue cap, no territory clause and no content filtering requirement
+anywhere in the graph. See [Licensing](/guide/licensing).
+
+### Measured on the 16 GB card, Stage 1 on its own
+
+On 2026-10-24, on image 0.1.11 with the loader pack copied into the running
+container, with the server's own timings and VRAM read by `nvidia-smi` every
+half second:
+
+| Graph | Size | Result |
+|---|---|---|
+| `txt2img_moss.json` | 864x1152, the graph's size | 84.9 s with every load from disk included, 50 steps at 1.57 s each, peak 11,208 MiB of 16,066 |
+
+The DiT loaded whole (9,694 MB in the server log) after the text encoder
+(8,061 MB) was unloaded, and the peak left 4,858 MiB of the card unused, so a
+2M-pixel canvas and two takes at once are worth trying; neither is measured,
+and nor is a layout JSON prompt. The golem came out head to feet on the grey
+background, with a faint ground shadow the prompt asked not to have.
+
+### Checked, and not yet run
+
+On 2026-10-24, in the packaged container on image 0.1.11 with the pack copied
+in (ComfyUI 0.30.2):
+
+- `txt2img_moss.json` passed `scripts/validate_workflows.py`, and its editor
+  copy `scripts/api_to_ui.py --check`. This graph passed
+  `scripts/build_asset_workflow.py --check`: 69 nodes, 85 links, 6 groups,
+  every value back on its name, and the rebuild left `asset_workflow.json` and
+  `krea_workflow.json` byte for byte as they were.
+
+Not yet done: opening this graph in the editor and capturing the prompt each
+combination of stages would send, as was done for the two graphs above, and
+queueing the graph itself, so whether a queue that runs MOSS, then the 19.0GB
+edit model, then Wan, fits the 31 GB host is not known.
 
 ## complete_workflow.json
 

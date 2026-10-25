@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Join the pipeline's graphs into editor graphs: asset_workflow.json and krea_workflow.json.
+"""Join the pipeline's graphs into editor graphs: asset_workflow.json, krea_workflow.json and moss_workflow.json.
 
 The graphs in `workflows/api/` each do one job: paint a concept, edit it, turn
 it into a mesh, texture the mesh, look at it.  Run one at a time, the output of
@@ -7,13 +7,15 @@ one has to be carried to the next by hand.  This builds a single graph for the
 editor with every stage in it, a prompt at the top, and panels that switch the
 stages on and off, one at a time where two stages are alternatives.
 
-It builds two such graphs from the same machinery.  asset_workflow.json is the
-whole pipeline, from a prompt to a rig and a video.  krea_workflow.json is its
-image and video half, as complete_workflow.json is, with Krea 2 Turbo painting
-the concept: Krea has no open edit or image-to-video model, so its Edit and
-Animate are the same Qwen and Wan stages.  Krea 2's licence is free for
-commercial use only under $1M of company revenue a year; see
-docs/guide/licensing.md.
+It builds three such graphs from the same machinery.  asset_workflow.json is
+the whole pipeline, from a prompt to a rig and a video.  krea_workflow.json is
+its image and video half, as complete_workflow.json is, with Krea 2 Turbo
+painting the concept: Krea has no open edit or image-to-video model, so its
+Edit and Animate are the same Qwen and Wan stages.  Krea 2's licence is free
+for commercial use only under $1M of company revenue a year; see
+docs/guide/licensing.md.  moss_workflow.json is the same half with MOSS-Image
+SFT, OpenMOSS's text-to-image model for rendered text and layout, painting the
+concept; every stage of it is Apache-2.0.
 
 How the stages hand over, which is the point of the design:
 
@@ -414,8 +416,126 @@ and 20 steps, with the 4-step LoRAs in the graph at strength 0.
 Built by scripts/build_asset_workflow.py from the graphs in workflows/api/.
 Change those, not this."""
 
+# ------------------------------------------------------- moss_workflow.json
+# The same half of the pipeline with MOSS-Image SFT painting the concept, for
+# rendered text and layout.  OpenMOSS publishes no edit or image-to-video model
+# either, so Edit and Animate are the Qwen and Wan stages again, and every
+# stage is Apache-2.0.  Nothing is shared between the three stages' loaders,
+# so this graph has no Models group.
+MOSS_STAGES = [
+    {"key": "own_image",
+     "title": "0. Your image: start from concept art you already have",
+     "result": ("1", 0)},
+    {"key": "moss", "src": "txt2img_moss", "on": True,
+     "title": "1. Concept: MOSS-Image SFT, 50 steps, for rendered text and layout",
+     "feed": {"3.text": "prompt"}, "takes": "5.batch_size", "pick": True,
+     "result": ("10", 0), "save": ("11", "moss_concept")},
+    {"key": "edit", "src": "img_edit_qwen",
+     "title": "2. Edit: Qwen-Image-Edit 2509",
+     "drop": ["1"], "feed": {"2.image": "image_switch:edit",
+                             "8.prompt": "instruction"},
+     "takes": "repeat:11.latent_image", "pick": True,
+     "result": ("12", 0), "save": ("13", "moss_edit")},
+    {"key": "animate", "src": "img2video_wan22",
+     "title": "3. Animate: Wan 2.2 image to video, five seconds",
+     "drop": ["1"], "feed": {"12.start_image": "image_switch:animate",
+                             "10.text": "motion"},
+     "set": {"16.filename_prefix": "video/moss_animate",
+             "17.filename_prefix": "video/moss_animate"},
+     "save": ("19", "moss_animate_last")},
+]
+
+MOSS_OWN_IMAGE_GRAPH = {
+    "_comment": "Concept art you already have. Upload it here, or pick a file "
+                "already in input/. With this stage on and Concept off, Edit "
+                "and Animate start from it.",
+    "1": OWN_IMAGE_GRAPH["1"],
+}
+
+MOSS_TEXTS = {
+    "prompt": ("moss", "3", "text", "Prompt (Stage 1)"),
+    "instruction": ("edit", "8", "prompt", "Edit instruction (Stage 2)"),
+    "motion": ("animate", "10", "text", "Motion prompt (Stage 3)"),
+}
+
+MOSS_SWITCHES = {
+    "image_switch:edit": {
+        "type": "IMAGE", "sources": ["moss", "own_image"],
+        "title": "2. Edit takes",
+        "picker": "2. Edit: image to edit"},
+    "image_switch:animate": {
+        "type": "IMAGE", "sources": ["edit", "moss", "own_image"],
+        "title": "3. Animate takes",
+        "picker": "3. Animate: start frame"},
+}
+
+MOSS_README = """## MOSS pipeline
+
+The image and video half of the pipeline on MOSS-Image SFT, OpenMOSS's 5B
+text-to-image model: a concept from the prompt, an edit of it, and five seconds
+of video. OpenMOSS publishes no model for editing or for image to video, so
+Stage 2 is Qwen-Image-Edit 2509 and Stage 3 is Wan 2.2, the same stages as in
+asset_workflow.json.
+
+**Apache-2.0 end to end.** MOSS-Image SFT, its Qwen3.5 text encoder, its FLUX.2
+VAE and OpenMOSS's loader nodes are Apache-2.0, as Qwen-Image-Edit 2509 and Wan
+2.2 are. No revenue cap, no territory clause, nothing to review before an image
+ships. See docs/guide/licensing.
+
+**What Stage 1 is for.** Rendered text and layout. Put the sign, the label or
+the poster copy in double quotes inside the prompt and it is drawn as written,
+English or Chinese; a line break in the prompt is a line break in the picture.
+To place things in boxes, the prompt can be the JSON layout that OpenMOSS's
+USERGUIDE.md describes. Sentences work, and so do tag sequences in OpenMOSS's
+order: quality, score, meta, year, character, series, artist, general. Do not
+be brief: cfg 3, in the stage's Sampler, is their setting for a long prompt,
+and a short one wants more, up to 6. The stage's Negative holds the tags they
+recommend, and it steers, because cfg is above 1.
+
+Write the subject in **Prompt**, switch stages on in the **Stages** panel, and
+queue. Only Stage 1, Concept, is on when the graph opens.
+
+**Handing over.** Each stage takes its input from the nearest stage above it
+that is on. With Concept, Edit and Animate all on, one queue goes from the
+prompt to a video. To start from your own art, switch on **0. Your image** and
+leave Concept off.
+
+**Takes and picks.** Stages 1 and 2 make **Takes** images per queue and save
+them all. Takes opens at 1: one MOSS image at 864x1152 peaked at 11,208 MiB of
+the 16 GB reference card's 16,066 (2026-10-24), and two at once are not
+measured. When a stage below is on, the queue pauses after the stage, shows the
+takes, and carries on with the one you click and Send. Escape cancels the
+queue; left alone for an hour it carries on with the first take. A stage with
+nothing below it on never pauses.
+
+**Picking up at any stage.** The **Stage inputs** row holds one picker per
+stage that reads an image. A picker is read only when its stage is on and no
+stage above it is on, and is muted otherwise. Its refresh arrow selects the
+newest file in `output/`, where the stages save as `moss_<stage>_NNNNN_.png`;
+the video goes to `output/video/`.
+
+**Seeds** are set to randomise, so each queue of a stage is a new take.
+
+**Models.** No loader is shared between these three stages, so each sits in
+its own stage, runs only while that stage is on, and there is no Models group.
+
+**Memory, on a 16 GB card and a 31 GB host.** Concept at 864x1152 took 84.9 s
+with every load from disk included, the 50 steps at 1.57 s each, and peaked at
+11,208 MiB (2026-10-24): the DiT loads whole (9,694 MB in the server log) once
+the text encoder (8,061 MB) has been unloaded. Keep the canvas between 1 and 2
+million pixels, in multiples of 16; a 2M-pixel canvas is not measured. The edit
+model is 19.0 GiB with an 8.7 GiB encoder, and Wan's two experts 13.3 GiB each
+(file sizes). A queue that runs every stage loads them in turn: not yet run on
+the reference machine.
+
+**3. Animate** keeps the settings that ran on the 16 GB reference card: 480x640
+and 20 steps, with the 4-step LoRAs in the graph at strength 0.
+
+Built by scripts/build_asset_workflow.py from the graphs in workflows/api/.
+Change those, not this."""
+
 # The graphs this script builds.  Node and link ids start where no other graph
-# here numbers, and where the two graphs' ranges do not meet, so a relay left
+# here numbers, and where the graphs' ranges do not meet, so a relay left
 # running from one graph finds nothing in another opened after it (see the
 # note above stage_rows below).
 GRAPHS = {
@@ -437,6 +557,18 @@ GRAPHS = {
         "models_title": "Models (shared by the Krea and Qwen stages; a loader "
                         "only runs for a stage that is on)",
         "node_base": 20000, "link_base": 200000},
+    "moss_workflow": {
+        "stages": MOSS_STAGES, "own_image": MOSS_OWN_IMAGE_GRAPH,
+        "texts": MOSS_TEXTS, "switches": MOSS_SWITCHES, "readme": MOSS_README,
+        # One take: one MOSS image at 864x1152 peaked at 11,208 MiB of 16,066
+        # on the 16 GB card (2026-10-24), and two at once are not measured.
+        "takes": 1,
+        "takes_title": "Takes per image stage (each queue of Stages 1 and 2; "
+                       "two MOSS images at once are not measured on a 16 GB card)",
+        # Drawn only if a base graph change ever makes two stages share a loader.
+        "models_title": "Models (shared by two or more stages; a loader only "
+                        "runs for a stage that is on)",
+        "node_base": 30000, "link_base": 300000},
 }
 
 # ------------------------------------------------------------------ layout
@@ -463,8 +595,9 @@ def note_node(nid, text, pos, size, markdown=False):
 
 
 # ------------------------------------------------------------------- build
-# Node ids from 10000 and link ids from 100000 in asset_workflow.json, and
-# from 20000 and 200000 in krea_workflow.json (GRAPHS).  rgthree's Mute /
+# Node ids from 10000 and link ids from 100000 in asset_workflow.json, from
+# 20000 and 200000 in krea_workflow.json, and from 30000 and 300000 in
+# moss_workflow.json (GRAPHS).  rgthree's Mute /
 # Bypass Relays keep polling after the editor loads another graph, and find
 # their targets by link id in whatever graph is now open; with ids from 1, the
 # relays of asset_workflow.json muted and bypassed nodes of
@@ -1038,9 +1171,14 @@ def layout(nodes, group_of, handoff, pickers, spec):
     groups.append({"id": 1, "title": "Inputs", "color": "#3f789e",
                    "bounding": [x, y, inputs_right - x, inputs_bottom - y + GAP],
                    "font_size": 24, "flags": {}})
-    _, models_bottom = group(
-        spec["models_title"],
-        by_group["models"], "#444", inputs_right + GAP, y)
+    # No Models group when no loader is shared: in moss_workflow.json the
+    # three stages have no loader in common, so each keeps its own.
+    models = by_group.get("models", [])
+    if models:
+        _, models_bottom = group(
+            spec["models_title"], models, "#444", inputs_right + GAP, y)
+    else:
+        models_bottom = y
 
     # Second row: the pickers, one per switch, in stage order.  An image
     # picker is sized for its preview; a path box is one line.
