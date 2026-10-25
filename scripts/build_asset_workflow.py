@@ -253,7 +253,7 @@ inputs row does the same for a file already in `output/`.
 
 **Takes and picks.** Each image stage (1 to 3) makes **Takes** images per queue,
 and saves them all. When a stage below it is on, the queue pauses after the
-stage, shows the takes, and carries on with the one you click and Send. Escape
+stage, shows the takes, and carries on with the one you click and Send, or just Send when there is one take, which is selected already. Escape
 cancels the queue; left alone for an hour it carries on with the first take.
 Click one take: Mesh and Animate expect one image. A stage with nothing below it
 on never pauses, so a stage on its own just makes its takes.
@@ -390,7 +390,7 @@ leave the Concept stages off.
 **Takes and picks.** Stages 1 and 2 make **Takes** images per queue and save
 them all. Takes opens at 1, because two Krea images at once ran out of memory on
 the 16 GB reference card; queue again for another take. When a stage below is on, the queue pauses after the stage, shows the
-takes, and carries on with the one you click and Send. Escape cancels the
+takes, and carries on with the one you click and Send, or just Send when there is one take, which is selected already. Escape cancels the
 queue; left alone for an hour it carries on with the first take. A stage with
 nothing below it on never pauses.
 
@@ -504,7 +504,7 @@ leave Concept off.
 them all. Takes opens at 1: one MOSS image at 864x1152 peaked at 11,208 MiB of
 the 16 GB reference card's 16,066 (2026-10-24), and two at once are not
 measured. When a stage below is on, the queue pauses after the stage, shows the
-takes, and carries on with the one you click and Send. Escape cancels the
+takes, and carries on with the one you click and Send, or just Send when there is one take, which is selected already. Escape cancels the
 queue; left alone for an hour it carries on with the first take. A stage with
 nothing below it on never pauses.
 

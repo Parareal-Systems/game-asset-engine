@@ -125,6 +125,12 @@ the take you choose. The server runs it only when something below it is on, so:
   expect one.
 - The takes are the stage's saved files, so a take you did not choose is still
   there for the Stage inputs row later.
+- A lone take is selected already when the window opens: cg-image-filter's
+  `popup.js` picks the first image when there is exactly one. With **Takes** at
+  1, press **Send** without clicking; clicking the take deselects it, and Send
+  is then greyed out. On 2026-10-24 a scripted click on a single take left
+  `moss_workflow.json` waiting at its Edit pick for 40 minutes, until a cancel
+  ended the queue.
 - Click exactly one. In the run under [Measured runs](#measured-runs), driven
   from a script, the window already held the first take as picked before
   anything was clicked, for a reason not found, and reported both as picked
@@ -584,10 +590,10 @@ Not yet run: this graph itself, so whether a queue that runs Krea, then the
 
 ## moss_workflow.json
 
-::: tip Status: checked in the editor on 2026-10-24 for seven combinations of stages; its Concept graph run on its own; the graph itself not queued
-`txt2img_moss.json`, the base graph of Stage 1, ran on the reference machine on
-2026-10-24. The graph itself has not been queued. The figures are under
-Measured below.
+::: tip Status: run once from prompt to video on image 0.1.12 on 2026-10-24, and checked in the editor for seven combinations of stages
+The whole graph was queued from the editor with Concept, Edit and Animate on,
+and ran through in 14 min 19 s on the server's clock, picks included, on the
+reference machine. The figures are under Measured below.
 :::
 
 The image and video half of the pipeline, as `krea_workflow.json` is, with
@@ -646,11 +652,36 @@ with the small decoder, OpenMOSS's loader nodes, Qwen-Image-Edit 2509 and Wan
 2.2. No revenue cap, no territory clause and no content filtering requirement
 anywhere in the graph. See [Licensing](/guide/licensing).
 
-### Measured on the 16 GB card, Stage 1 on its own
+### Measured on the 16 GB card
 
-On 2026-10-24, on image 0.1.11 with the loader pack copied into the running
-container, with the server's own timings and VRAM read by `nvidia-smi` every
-half second:
+**The whole graph, prompt to video.** On 2026-10-24, on image 0.1.12, the graph
+was queued from the editor with Concept, Edit and Animate on, Takes at 1, the
+default prompts, and each pick sent as soon as its window appeared. Host RAM
+and VRAM were read every two seconds (`free -m` and `nvidia-smi`), with 9.3 GB
+of the 31 GB host in use before the queue:
+
+| Stage | Took | VRAM peak | Host RAM in use, peak |
+|---|---|---|---|
+| 1. Concept, 864x1152, 50 steps | 99 s from the queue start to its saved image, loads included | 11,460 MiB | 11.9 GB |
+| 2. Edit, 20 steps | 140 s from the first pick to its saved image | 15,207 MiB | 19.8 GB |
+| 3. Animate, 480x640, 20 steps | 614 s from the second pick to the saved video | 14,800 MiB | 8.5 GB |
+| The queue | 859.9 s from `execution_start` to `execution_success` in `/history`, `Prompt executed in 00:14:19` in the log | 15,207 MiB | 19.8 GB, with 12.0 GB still available at that moment |
+
+So the three models in one queue fit the 31 GB host. The server log shows
+MOSS's encoder (8,061 MB) and DiT (9,694 MB) loaded whole, Qwen-Image-Edit's
+encoder (7,910 MB) whole and its diffusion model partially (13,073 MB on the
+card, 6,411 MB offloaded), and Wan's umT5 (6,419 MB) whole with each 14B
+expert partially (9,710 and 9,810 MB on the card, about 3.9 GB offloaded). The
+concept came out whole on its grey background with a faint ground shadow, as
+the base graph's run did. The default edit instruction, written for an
+armoured character, asks for a pauldron on a golem that has none, and
+Qwen-Image-Edit answered with a steel dome on its shoulder, which the walk
+cycle then carried. The video is 480x640 at 16 frames a second, saved as WebM
+and WebP with its last frame as a PNG.
+
+**Stage 1 on its own.** On 2026-10-24, on image 0.1.11 with the loader pack
+copied into the running container, with the server's own timings and VRAM
+read by `nvidia-smi` every half second:
 
 | Graph | Size | Result |
 |---|---|---|
@@ -662,10 +693,10 @@ The DiT loaded whole (9,694 MB in the server log) after the text encoder
 and nor is a layout JSON prompt. The golem came out head to feet on the grey
 background, with a faint ground shadow the prompt asked not to have.
 
-### Checked, and not yet run
+### Checked, and run
 
 On 2026-10-24, in the packaged container on image 0.1.11 with the pack copied
-in (ComfyUI 0.30.2):
+in, then on image 0.1.12 (ComfyUI 0.30.2 in both):
 
 - `txt2img_moss.json` passed `scripts/validate_workflows.py`, and its editor
   copy `scripts/api_to_ui.py --check`. This graph passed
@@ -684,9 +715,12 @@ in (ComfyUI 0.30.2):
   inputs and the pickers' `refresh`, as for the two graphs above. The nodes the
   server would run came to 20 for Concept alone, 33 with Edit and 50 with
   Animate too.
-
-Not yet run: this graph itself, so whether a queue that runs MOSS, then the
-19.0GB edit model, then Wan, fits the 31 GB host is not known.
+- It was queued from the editor on 0.1.12 with all three stages on, and ran
+  through: see Measured above. A first attempt stalled at the Edit stage's
+  pick, because the script driving it clicked the lone take, which the window
+  had already selected, and so deselected it; the queue waited at the filter,
+  with its concept and its edit saved, until a cancel ended it 40 minutes
+  later. The second attempt sent each pick without clicking and ran through.
 
 ## complete_workflow.json
 
