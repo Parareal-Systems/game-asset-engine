@@ -1,6 +1,6 @@
 # Running the published image
 
-The image is the whole install. It carries ComfyUI, the four node packs at pinned
+The image is the whole install. It carries ComfyUI, ten node packs at pinned
 commits with their compatibility patches applied, the Hunyuan texture extension
 compiled, Blender as a Python module, and every workflow already in the editor
 sidebar.
@@ -77,10 +77,14 @@ Each flag solves a specific problem:
 | `unirig-home` volume | The entrypoint builds the rigging pack's own environment here on the first start: 9.8GB under `.ce`, and 92 s from starting the container to ComfyUI answering, on the reference machine (2026-09-30). A named volume keeps it through `down` and `--force-recreate`. `ASSET_ENGINE_UNIRIG_ENV=0` skips it |
 | `comfy-user` volume | Graphs you save in the editor live here. Without it, `down` or `--force-recreate` deletes them |
 
-::: danger Don't mount an empty folder over custom_nodes
+::: danger A folder mounted over custom_nodes hides the image's copy
 A mounted host folder replaces what the image has at that path. It doesn't add
-to it. An empty `./custom_nodes` hides all the baked-in nodes. The packaged
-profile doesn't mount source for this reason.
+to it. The entrypoint makes up for that at start: it fills an empty
+`./custom_nodes` from the image's own copy and, from image 0.1.13, adds to a
+non-empty one any pack it lacks. It cannot write into a folder Docker created
+as root, and up to 0.1.12 a folder with anything in it was left as it was, so a
+graph a newer image added arrived without its pack. The packaged profile
+doesn't mount source for this reason.
 :::
 
 ## Weights are separate

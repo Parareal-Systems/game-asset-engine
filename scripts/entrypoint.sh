@@ -8,9 +8,10 @@
 #      /opt/asset-engine/seed. A bind mount HIDES whatever the image had at that
 #      path, so a fresh checkout with empty custom_nodes/ and workflows/
 #      would otherwise start a server with no nodes and no graphs -- the
-#      exact "missing workflows" this image exists to prevent. Seeding is
-#      skipped the moment a directory has anything in it, so a host copy the
-#      user has edited is never overwritten.
+#      exact "missing workflows" this image exists to prevent. A directory
+#      with anything in it is never overwritten: it is only given the node
+#      packs and the editor graphs it lacks, so a host copy the user has
+#      edited keeps every edit, and still gets what a newer image added.
 #
 #   2. Fetch comfyui_controlnet_aux, the one node pack the image must not
 #      carry, because its licence forbids distributing part of it (1b below),
@@ -63,6 +64,54 @@ seed_if_empty() {
 # container has no business writing to.
 seed_if_empty "$SEED/custom_nodes" /app/custom_nodes "node packs"
 seed_if_empty "$SEED/user" /app/user "workflows"
+
+# A node pack the image gained after the host folder was first filled is
+# added the same way a new graph is below: a non-empty mount is never
+# overwritten, only given the packs it lacks. Without this, a custom_nodes/
+# folder filled from an older image kept receiving each new graph and never
+# the pack behind it: a folder filled on 2026-10-03 got moss_workflow.json
+# from image 0.1.12 and not moss-image, so the editor reported
+# MOSSImageHFDiTLoader and MOSSImageCLIPLoader missing (2026-10-25). A pack
+# renamed to <name>.disabled, which ComfyUI skips, is left disabled rather
+# than restored. A pack the user deleted outright comes back on the next
+# start; rename it instead.
+#
+# A pack directory with no __init__.py is filled, not skipped, because
+# Docker makes one: the compose file mounts MODELS_DIR/3d_checkpoints at
+# ComfyUI-3D-Pack/Checkpoints, and creating that mount point inside an
+# empty custom_nodes/ leaves a ComfyUI-3D-Pack/ holding nothing but the
+# mount. That alone made the folder non-empty, so the seeding above never
+# ran under the comfy profile, and the server came up with one unimportable
+# pack (run with image 0.1.12, 2026-10-25). cp -n fills only what is
+# missing, so whatever is already under Checkpoints stays as it is. Docker
+# creates that mount point as root, though, and this container runs as the
+# host user, so the fill can only work once the host owns the directory;
+# the warning says so, as the one for a root-owned mount does above.
+if [ -d "$SEED/custom_nodes" ] && [ -d /app/custom_nodes ]; then
+    if [ ! -w /app/custom_nodes ]; then
+        warn "/app/custom_nodes is not writable (owned by $(stat -c '%U:%G' /app/custom_nodes 2>/dev/null || echo '?'))"
+        warn "  the node packs it lacks cannot be added. Fix with: sudo chown -R $(id -u):$(id -g) custom_nodes"
+    else
+        for src in "$SEED"/custom_nodes/*; do
+            [ -e "$src" ] || continue
+            name="$(basename "$src")"
+            dest="/app/custom_nodes/$name"
+            [ -e "$dest.disabled" ] && continue
+            if [ ! -e "$dest" ]; then
+                cp -a "$src" /app/custom_nodes/ 2>/dev/null &&
+                    say "added node pack $name" ||
+                    warn "could not add node pack $name to /app/custom_nodes"
+            elif [ -d "$dest" ] && [ -f "$src/__init__.py" ] && [ ! -f "$dest/__init__.py" ]; then
+                if cp -an "$src/." "$dest/" 2>/dev/null; then
+                    say "filled node pack $name, which was an empty directory"
+                else
+                    warn "could not fill node pack $name (owned by $(stat -c '%U:%G' "$dest" 2>/dev/null || echo '?')); its nodes will be missing"
+                    warn "  Fix with: sudo chown -R $(id -u):$(id -g) custom_nodes/$name"
+                fi
+            fi
+        done
+    fi
+fi
 
 # The editor's workflow folder is seeded even when the user dir already has
 # a database in it: ComfyUI writes comfyui.db there on first run, so the
