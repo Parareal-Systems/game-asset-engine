@@ -422,7 +422,7 @@ ENV MODELS_DIR=/app/models \
 # it the script stops at its first copy with "Permission denied", so UniRig's
 # preview widgets have no viewer to load and its sample assets never reach
 # input/ (0.1.8's log on 2026-10-05, and a start-up log from 2026-09-10).
-# scripts/publish_image.sh runs every prestartup script as a non-root user.
+# scripts/check_image.sh runs every prestartup script as a non-root user.
 RUN mkdir -p /app/temp /app/.home && chmod -R 0777 /app/temp /app/.home /app/output /app/input /app/user 2>/dev/null || true; \
     chmod 0777 /app/custom_nodes; \
     mkdir -p /app/custom_nodes/ComfyUI-UniRig/web && chmod 0777 /app/custom_nodes/ComfyUI-UniRig/web
@@ -442,7 +442,8 @@ CMD ["python3", "main.py", "--listen", "0.0.0.0", "--enable-manager"]
 
 # Labels, so the package page on GHCR says what this is and where it came from.
 #
-# Passed in by scripts/publish_image.sh rather than hardcoded, because a version
+# Passed in by scripts/publish_image.sh, and set over these by
+# .github/workflows/images.yml, rather than hardcoded, because a version
 # or revision baked as a literal is wrong the moment anything moves.  Defaults
 # are deliberately obvious placeholders so an unlabelled image is visible as one.
 ARG IMAGE_VERSION=dev

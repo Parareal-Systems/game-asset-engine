@@ -411,9 +411,8 @@ Cloud." ([Creating a Pages site](https://docs.github.com/en/pages/getting-starte
 
 `.github/workflows/docs.yml` deploys this repository's docs, which are public
 on purpose. If you copy it into a private project, such as a game's own docs,
-make it build without deploying: delete the `deploy` job, the two Pages steps
-and the `pages` and `id-token` permissions, keep `npm install` and
-`npm run docs:build` so a broken page still fails the run, and read the site on
+make it build without deploying: delete the `deploy` job, keep the `build`
+job so a broken page still fails the run, and read the site on
 your own machine with `npm run docs:dev`.
 
 ## A workflow edited in the editor behaves differently from the file

@@ -1,48 +1,41 @@
-name: docs
+# Builds the docs (docs/, VitePress) and puts them on GitHub Pages when main changes.
+# A pull request only builds them, which fails on a dead link.
+
+name: Docs
 
 on:
   push:
     branches: [main]
-    paths:
-      - 'docs/**'
-      - 'package.json'
-      - '.github/workflows/docs.yml'
+    paths: &paths
+      - ".github/workflows/docs.yml"
+      - "docs/**"
+      - "package.json"
+      - "package-lock.json"
+  pull_request:
+    paths: *paths
   workflow_dispatch:
-
-# One deployment at a time, and let a newer push win rather than queueing behind
-# an older one.
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 permissions:
   contents: read
+
+# a newer push replaces one that's still going out
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     uses: Parareal-Systems/.github/.github/workflows/node-site.yml@main
     with:
-      node-version: "22"
-      # VitePress reads the git history to show when a page last changed.
+      # VitePress reads the git history to show when a page last changed
       fetch-depth: 0
-      install: npm install
       commands: npm run docs:build
       site: docs/.vitepress/dist
 
+  # Needs Pages switched on once, for GitHub Actions: docs/guide/troubleshooting.md
   deploy:
     needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    # Pages has to be switched on once, by a repo admin, before this can
-    # deploy: Settings > Pages > Source: GitHub Actions, or
-    #   gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow
-    # Until then this step fails with "Get Pages site failed ... Not Found".
-    # The action's enablement input is left off on purpose. It cannot switch
-    # Pages on with the default token, and only swaps that error for "Create
-    # Pages site failed ... Resource not accessible by integration".
-    # Pages on a private repo also needs a paid plan, and the site is public
-    # even then: only GitHub Enterprise Cloud publishes one privately
-    # (GitHub's Pages docs, read 2026-10-09). For a private project's docs,
-    # build without deploying: docs/guide/troubleshooting.md has the steps.
     permissions:
       pages: write
       id-token: write

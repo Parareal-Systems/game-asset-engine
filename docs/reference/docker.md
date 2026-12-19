@@ -81,16 +81,27 @@ first run is slow and needs network access.
 
 ## Publishing the image
 
+GitHub builds it (`.github/workflows/images.yml`), checks it with
+`scripts/check_image.sh`, and pushes it when the check passes:
+
+| What you do | Tags |
+|---|---|
+| Push to `main` | `edge`, `sha-<commit>` |
+| Push a tag like `v0.1.13` | `0.1.13`, `0.1` and `latest` |
+| Open a pull request | None: it builds and checks, and pushes nothing |
+
+The image is about 28GB (`docker images`, 0.1.12, 2026-10-24, 28,038,336,114 bytes by `docker inspect`).
+
+To build it on your own machine:
+
 ```sh
-scripts/publish_image.sh 0.1.2
-scripts/publish_image.sh 0.1.2 --dry
+scripts/publish_image.sh 0.1.2 --dry    # build and check
+scripts/publish_image.sh 0.1.2          # and push
 ```
 
-We build locally, not in CI. The image is about 28GB (`docker images`, 0.1.12, 2026-10-24, 28,038,336,114 bytes by `docker inspect`; the 0.1.5 build from a warm cache took 10 minutes on the reference machine, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, 0.1.10, which rebuilt the layers from the node patches on, in 7, and 0.1.12, which added a node pack after the clone loop, built and smoke-tested in 36 s from a warm cache, with the push of its changed layers taking 6 minutes, 2026-10-24). A hosted runner has only
-about 14GB free on the disk Docker stores images on, so the build dies partway
-through the CUDA layers with `no space left on device`.
+On the reference machine, the 0.1.5 build from a warm cache took 10 minutes, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, 0.1.10, which rebuilt the layers from the node patches on, in 7, and 0.1.12, which added a node pack after the clone loop, built and smoke-tested in 36 s from a warm cache, with the push of its changed layers taking 6 minutes, 2026-10-24.
 
-Log in once first. The token needs package write permission:
+To push from your machine, log in once first. The token needs package write permission:
 
 ```sh
 echo "$GITHUB_TOKEN" | docker login ghcr.io -u <you> --password-stdin

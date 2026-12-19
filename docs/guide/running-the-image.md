@@ -158,12 +158,11 @@ clutter.
 ## Building it yourself
 
 ```sh
-scripts/publish_image.sh 0.1.2
+scripts/publish_image.sh 0.1.2 --dry
 ```
 
-It builds locally rather than in CI on purpose: a hosted runner gives about 14GB
-free on the volume Docker's data root lives on, so the build dies partway through
-the CUDA layers. See [Docker and versions](/reference/docker) for the version
+This builds and checks the image, and pushes nothing. GitHub builds the
+published one in the same way. See [Docker and versions](/reference/docker) for the version
 pins and why each one is what it is.
 
 ## Before you publish an image of your own

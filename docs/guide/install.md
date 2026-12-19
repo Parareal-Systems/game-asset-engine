@@ -170,14 +170,18 @@ input/ output/        uploads in, images and models out
 
 ## Publishing a new image
 
-```sh
-scripts/publish_image.sh 0.1.2
-```
+GitHub builds it (`.github/workflows/images.yml`), checks it with
+`scripts/check_image.sh`, and pushes it when the check passes:
 
-It builds locally rather than in CI on purpose. The image is about 28GB (`docker images`, 0.1.12, 2026-10-24) and a hosted
-runner has nothing like the disk for it.
+| What you do | Tags |
+|---|---|
+| Push to `main` | `edge`, `sha-<commit>` |
+| Push a tag like `v0.1.13` | `0.1.13`, `0.1` and `latest` |
+| Open a pull request | None: it builds and checks, and pushes nothing |
 
-Two things about that build are worth knowing:
+To build one on your own machine, see [Docker and versions](/reference/docker#publishing-the-image).
+
+Two things about a build of your own are worth knowing:
 
 - **Finish editing before you build.** The build reads all your files when it
   starts. An edit made while the build runs doesn't reach the image, even if the
