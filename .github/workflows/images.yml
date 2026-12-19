@@ -1,0 +1,57 @@
+# Builds the pipeline image (Dockerfile), checks it, and pushes it to ghcr.io/<owner>/game-asset-engine-comfy.
+#
+#   a push to main       edge, sha-<commit>
+#   a tag like v0.1.13   0.1.13, 0.1 and latest (v0.1.13-rc.1: only 0.1.13-rc.1)
+#   a pull request       builds and checks, pushes nothing
+
+name: Images
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+    # What the image is made of; tags always build
+    paths: &paths
+      - ".github/workflows/images.yml"
+      - "Dockerfile"
+      - ".dockerignore"
+      - "models.json"
+      - "poses/**"
+      - "prompts/**"
+      - "scripts/**"
+      - "workflows/api/**"
+      - "workflows/default/**"
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# a newer push replaces one that's still going out
+concurrency:
+  group: images-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write
+    uses: Parareal-Systems/.github/.github/workflows/container-image.yml@image-labels
+    with:
+      image: game-asset-engine-comfy
+      description: ComfyUI with the Asset Engine's node packs, workflows and scripts. Model weights are not included.
+      # Not one work under one license: the Dockerfile says why
+      labels: org.opencontainers.image.licenses=Apache-2.0 AND GPL-3.0-only AND GPL-2.0-or-later AND MIT AND LicenseRef-Tencent-Hunyuan-Community
+      test: --entrypoint bash image-test /opt/asset-engine/scripts/check_image.sh
+      flavor: latest=auto
+      tags: |
+        type=semver,pattern={{version}}
+        type=semver,pattern={{major}}.{{minor}}
+        type=edge,branch=main
+        type=sha,enable=${{ github.ref == 'refs/heads/main' }}
+      # The last edge image is the cache, so layers that didn't change are not built or downloaded again
+      cache: edge
+      free-disk-space: true
+      timeout-minutes: 240
