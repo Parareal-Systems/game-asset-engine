@@ -23,7 +23,6 @@ export default defineConfig({
   lang: 'en-GB',
   cleanUrls: true,
   lastUpdated: true,
-  head: [['link', { rel: 'icon', href: `${base}favicon.svg` }]],
 
   // Localhost URLs are instructions, not links. The checker cannot reach a
   // server that only exists on the reader's own machine.
