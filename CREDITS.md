@@ -88,7 +88,7 @@ which all of the above extends.
   [LICENSE.md](https://github.com/DanielSWolf/rhubarb-lip-sync/blob/v1.14.0/LICENSE.md).
   It times the mouth shapes of a talking portrait. `scripts/fetch_tools.py`
   downloads it into the gitignored `tools/`, so neither this repository nor the
-  image redistributes it; [the licensing guide](https://xander-rudolph.github.io/game-asset-engine/guide/licensing#lip-sync) has the details.
+  image redistributes it; [the licensing guide](https://parareal-systems.github.io/game-asset-engine/guide/licensing#lip-sync) has the details.
 - **[MPFB 2](https://github.com/makehumancommunity/mpfb2)**, the MakeHuman
   add-on for Blender, and the MakeHuman community's viseme and face unit packs.
   GPL-3.0-or-later for its code and CC0 1.0 for its bundled assets, per its
@@ -106,7 +106,7 @@ does not cover.
 
 Every dependency keeps its own licence. The ones with conditions that affect a
 shipped game are listed with their exact terms in
-[the licensing guide](https://xander-rudolph.github.io/game-asset-engine/guide/licensing),
+[the licensing guide](https://parareal-systems.github.io/game-asset-engine/guide/licensing),
 and `scripts/fetch_models.py --licenses` prints the current set.
 
 If you are credited here and want the wording changed or the entry removed, open

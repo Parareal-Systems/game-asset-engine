@@ -45,7 +45,7 @@ export default defineConfig({
       { text: 'Credits', link: '/credits' },
       {
         text: 'Repo',
-        link: 'https://github.com/Xander-Rudolph/game-asset-engine',
+        link: 'https://github.com/Parareal-Systems/game-asset-engine',
       },
     ],
 
@@ -139,7 +139,7 @@ export default defineConfig({
     outline: { level: [2, 3], label: 'On this page' },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/Xander-Rudolph/game-asset-engine' },
+      { icon: 'github', link: 'https://github.com/Parareal-Systems/game-asset-engine' },
     ],
 
     footer: {
@@ -150,7 +150,7 @@ export default defineConfig({
 
     editLink: {
       pattern:
-        'https://github.com/Xander-Rudolph/game-asset-engine/edit/main/docs/:path',
+        'https://github.com/Parareal-Systems/game-asset-engine/edit/main/docs/:path',
       text: 'Suggest a change to this page',
     },
   },

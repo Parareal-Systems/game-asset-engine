@@ -2,7 +2,7 @@
 
 `reproduce.py` reruns the measurements behind [Rhubarb on this machine](../../../docs/reference/lip-sync.md#rhubarb-on-this-machine), first run on 2026-09-15, and prints each number next to the published one. It also measures what `scripts/lipsync_cues.py` rests on and the note did not: the inputs of its speech gate on real and made-up audio, how its frame rules behave, and the basis of its text-only flap.
 
-The [lip sync note](../../../docs/reference/lip-sync.md) gives the rerun's numbers where they differ from its own, and cites these additions in [The timeline file](../../../docs/reference/lip-sync.md#the-timeline-file); the [Source Filmmaker note](../../../docs/reference/source-filmmaker.md#what-to-build) cites the frame sweep for the `share` rule. On the docs site they are [/reference/lip-sync](https://xander-rudolph.github.io/game-asset-engine/reference/lip-sync) and [/reference/source-filmmaker](https://xander-rudolph.github.io/game-asset-engine/reference/source-filmmaker).
+The [lip sync note](../../../docs/reference/lip-sync.md) gives the rerun's numbers where they differ from its own, and cites these additions in [The timeline file](../../../docs/reference/lip-sync.md#the-timeline-file); the [Source Filmmaker note](../../../docs/reference/source-filmmaker.md#what-to-build) cites the frame sweep for the `share` rule. On the docs site they are [/reference/lip-sync](https://parareal-systems.github.io/game-asset-engine/reference/lip-sync) and [/reference/source-filmmaker](https://parareal-systems.github.io/game-asset-engine/reference/source-filmmaker).
 
 ## What it measures
 

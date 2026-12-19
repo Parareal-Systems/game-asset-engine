@@ -6,7 +6,7 @@ pipeline and the MCP server definitions that go with them.
 ## Installing it as a plugin
 
 ```
-/plugin marketplace add Xander-Rudolph/game-asset-engine
+/plugin marketplace add Parareal-Systems/game-asset-engine
 /plugin install game-asset-engine@game-asset-engine
 ```
 
@@ -97,7 +97,7 @@ Register it with one command, and read
 Docker socket and socket access is root on the host:
 
 ```sh
-claude mcp add-json asset-engine "$(curl -fsSL https://xander-rudolph.github.io/game-asset-engine/mcp/asset-engine.json)"
+claude mcp add-json asset-engine "$(curl -fsSL https://parareal-systems.github.io/game-asset-engine/mcp/asset-engine.json)"
 ```
 
 ::: warning Why it is registered by hand rather than shipped in the plugin

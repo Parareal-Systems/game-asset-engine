@@ -295,7 +295,7 @@ only the rig it was written for. `map` works out each bone's role from the
 skeleton's geometry, with skin weights to settle which bone is the head, and
 writes `output/rigged/<stem>.roles.json`. Pass `--out` for a rig saved as
 `output/assets/<name>/rig.fbx`, or every asset's map lands on the same
-`output/rigged/rig.roles.json`. [`poses/_bones.md`](https://github.com/Xander-Rudolph/game-asset-engine/blob/main/poses/_bones.md)
+`output/rigged/rig.roles.json`. [`poses/_bones.md`](https://github.com/Parareal-Systems/game-asset-engine/blob/main/poses/_bones.md)
 has the role tables for the test rigs.
 
 `compile` turns one role pose file, such as `poses/roles/walk.json`, `attack.json`,
@@ -474,7 +474,7 @@ generated battle track with no transcript was refused, but passed with
 `-r phonetic`. One line slowed to half speed failed the word check against its
 own transcript. So keep music, ambience and effects away from it, or give every
 line its transcript. The tables are in the
-[Rhubarb experiment's README](https://github.com/Xander-Rudolph/game-asset-engine/blob/main/research/experiments/rhubarb/README.md),
+[Rhubarb experiment's README](https://github.com/Parareal-Systems/game-asset-engine/blob/main/research/experiments/rhubarb/README.md),
 and `--help` gives the numbers. Not yet tried: Rhubarb inside the container,
 synthetic voices, and real speech in other languages through `-r phonetic`.
 
