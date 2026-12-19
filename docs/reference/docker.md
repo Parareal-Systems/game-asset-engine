@@ -99,7 +99,7 @@ scripts/publish_image.sh 0.1.2 --dry    # build and check
 scripts/publish_image.sh 0.1.2          # and push
 ```
 
-On the reference machine, the 0.1.5 build from a warm cache took 10 minutes, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, 0.1.10, which rebuilt the layers from the node patches on, in 7, and 0.1.12, which added a node pack after the clone loop, built and smoke-tested in 36 s from a warm cache, with the push of its changed layers taking 6 minutes, 2026-10-24.
+On the reference machine, the 0.1.5 build from a warm cache took 10 minutes, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, 0.1.10, which rebuilt the layers from the node patches on, in 7, 0.1.12, which added a node pack after the clone loop, built and smoke-tested in 36 s from a warm cache, with the push of its changed layers taking 6 minutes, 2026-10-24, and 0.1.13, which changed only the entrypoint, built and smoke-tested in 7 s from a warm cache, 2026-10-25.
 
 To push from your machine, log in once first. The token needs package write permission:
 
@@ -116,9 +116,13 @@ this reason.
 
 **A named volume is not a mounted host folder.** Docker fills an empty named
 volume from the image on first use, so the packaged profile's workflows arrive
-even if the start-up script's seeding is broken. An empty host folder gets no
-such help. It hides the image's copy, and only the seeding fills it. Test both,
-because only the empty host folder case runs the seeding.
+even if the start-up script's seeding is broken. A host folder gets no such
+help. It hides the image's copy, and only the start-up script fills an empty one
+or adds what a non-empty one lacks. Test three shapes, because the named volume
+runs none of that code: an empty host folder, one holding every pack but the
+newest, and one holding only the `ComfyUI-3D-Pack/Checkpoints` mount point
+Docker creates. Image 0.1.12 passed the first and failed the other two
+(2026-10-25).
 
 ## Environment
 

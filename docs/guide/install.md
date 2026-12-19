@@ -136,8 +136,15 @@ docker compose --profile comfy logs -f
 ```
 
 The `comfy` profile seeds an empty `custom_nodes` mount from the image's own
-copy and leaves a non-empty one alone, so both a fresh checkout and an edited
-one work.
+copy, and from image 0.1.13 adds to a non-empty one any pack it lacks, so both
+a fresh checkout and an edited one work, and an edited one still gets a pack a
+newer image added. Nothing already in the folder is overwritten, and a pack
+renamed to `<name>.disabled` stays disabled. One shape it cannot fix by itself:
+Docker creates the `ComfyUI-3D-Pack/Checkpoints` mount point as root inside an
+empty `custom_nodes`, and the container, running as your user, cannot fill a
+root-owned `ComfyUI-3D-Pack`. The start-up log says so and names the `chown`
+to run. `scripts/setup.sh` clones the pack before the first start, so it never
+meets this.
 
 ## Set your user id
 
@@ -189,7 +196,10 @@ Two things about a build of your own are worth knowing:
   with an outdated start-up script for exactly this reason.
 - **A named volume is not a mounted host folder.** Docker fills an empty named
   volume from the image on first use, so the packaged profile's workflows arrive
-  even if the start-up script's seeding is broken. An empty host folder under
-  the `comfy` profile gets no such help. It hides the image's copy, and only the
-  seeding fills it. Test both, because only the empty host folder case runs the
-  seeding.
+  even if the start-up script's seeding is broken. A host folder under the
+  `comfy` profile gets no such help. It hides the image's copy, and only the
+  start-up script fills an empty one or adds what a non-empty one lacks. Test
+  three shapes, because the named volume runs none of that code: an empty host
+  folder, one holding every pack but the newest, and one holding only the
+  `ComfyUI-3D-Pack/Checkpoints` mount point Docker creates. Image 0.1.12 passed
+  the first and failed the other two (2026-10-25).

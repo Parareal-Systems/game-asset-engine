@@ -394,9 +394,10 @@ COPY workflows/default/workflows /app/user/default/workflows
 # A bind mount does not merge with the image, it REPLACES the path: mount an
 # empty ./custom_nodes over a baked one and the server starts with no nodes at
 # all, which is precisely the failure this image is meant to end.  The
-# entrypoint seeds an empty mount from here and leaves a non-empty one alone,
-# so the packaged case works with no mounts and the development case still
-# gets a host copy it can edit.
+# entrypoint seeds an empty mount from here and gives a non-empty one the
+# packs and graphs it lacks, never touching what it has, so the packaged case
+# works with no mounts and the development case still gets a host copy it can
+# edit, one that keeps up with the image.
 RUN mkdir -p /opt/asset-engine/seed && \
     cp -a /app/custom_nodes /opt/asset-engine/seed/custom_nodes && \
     cp -a /app/user /opt/asset-engine/seed/user && \

@@ -39,3 +39,6 @@ __pycache__/
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Personal shopping list of Daz store links, kept out of git
+/assets-to-checkout.md

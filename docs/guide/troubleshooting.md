@@ -36,6 +36,25 @@ The reason is only ever in the startup log:
 docker logs "$(python3 scripts/_engine.py)" 2>&1 | grep -i -A5 'error\|traceback' | head -40
 ```
 
+If the nodes belong to a pack newer than your `custom_nodes` folder, the folder
+is a bind mount the image could not add to. Up to image 0.1.12 the entrypoint
+filled an empty folder and left a non-empty one as it was, while still adding
+each new graph, so a folder filled from an older image got `moss_workflow.json`
+and never `moss-image`, and the editor's missing-nodes dialog listed
+`MOSSImageHFDiTLoader` and `MOSSImageCLIPLoader` (2026-10-25). From 0.1.13 the
+entrypoint adds the pack at start. On an older image, copy it from the image's
+own seed and restart, once `/queue` is empty:
+
+```sh
+docker exec <container> cp -a /opt/asset-engine/seed/custom_nodes/moss-image /app/custom_nodes/
+docker restart <container>
+```
+
+That copy carries the pack's compatibility patch. The other cause is a
+root-owned `custom_nodes` or pack directory, which Docker creates for a mount
+point that does not exist yet: the container runs as your user and cannot
+write into it. The start-up log names the directory and the `chown` to run.
+
 ## Out of memory during mesh generation
 
 Almost always a staging problem. The texture model stays resident in GPU memory
