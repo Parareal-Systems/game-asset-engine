@@ -13,7 +13,8 @@ Everything in `scripts/`. Each takes `--help`.
 | `postinstall.sh` | Node installs that have to happen inside the running container. |
 | `patch_nodes.py` | Compatibility patches to the cloned node sources. `--check` verifies them. |
 | `entrypoint.sh` | Container entrypoint. Seeds empty mounts, fetches comfyui_controlnet_aux, which the image may not carry, builds or repairs UniRig's own environment, and reports missing weights before starting. |
-| `publish_image.sh` | Build and push the image to a registry. Local build on purpose, it is 27.6GB. |
+| `publish_image.sh` | Build the image on your own machine, check it, and push it. `--dry` pushes nothing. GitHub builds the published ones. |
+| `check_image.sh` | Checks an image from the inside: node packs, patches, the compiled extension, the graphs, and start-up scripts as a non-root user. |
 
 ## Running the pipeline
 
