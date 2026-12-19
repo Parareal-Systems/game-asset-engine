@@ -1,11 +1,11 @@
 /* Game Asset Engine docs theme.
  *
- * The palette comes from the favicon: an amber wireframe on slate. Amber is
+ * The palette comes from the logo: an amber wireframe on slate. Amber is
  * the accent everywhere, tuned per colour scheme so text keeps its contrast.
  * Light-mode amber is darkened and dark-mode amber is lifted. Measured on the
  * built site: body text 10.9:1 light and 13.4:1 dark, links 5.5 and 9.5, the
  * hero button 5.0 and 6.4, sidebar section labels 10.1 and 14.1. Do not use the
- * raw #f59e0b from the favicon for text on white: it fails at 2.2:1.
+ * raw #f59e0b from the logo for text on white: it fails at 2.2:1.
  */
 
 :root {
@@ -40,7 +40,7 @@
   --vp-c-brand-3: #8a4a07;
   --vp-c-brand-soft: rgba(245, 176, 65, 0.16);
 
-  /* A slate close to the favicon's own background, a shade cooler. */
+  /* A slate close to the first favicon's own background, a shade cooler. */
   --vp-c-bg: #15171c;
   --vp-c-bg-alt: #0f1115;
   --vp-c-bg-soft: #1b1e25;
