@@ -8,8 +8,8 @@ sidebar.
 It is about 28GB (`docker images`, 0.1.12, 2026-10-24) and does **not** contain model weights.
 
 ```
-ghcr.io/xander-rudolph/game-asset-engine-comfy:0.1.1
-ghcr.io/xander-rudolph/game-asset-engine-comfy:latest
+ghcr.io/parareal-systems/game-asset-engine-comfy:0.1.13
+ghcr.io/parareal-systems/game-asset-engine-comfy:latest
 ```
 
 ## Authenticating
@@ -61,7 +61,7 @@ docker run -d \
   -v "$PWD/input:/app/input" \
   -v unirig-home:/app/.home \
   -v comfy-user:/app/user \
-  ghcr.io/xander-rudolph/game-asset-engine-comfy:latest
+  ghcr.io/parareal-systems/game-asset-engine-comfy:latest
 ```
 
 Each flag solves a specific problem:
