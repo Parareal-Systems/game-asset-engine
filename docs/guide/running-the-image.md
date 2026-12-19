@@ -5,7 +5,7 @@ commits with their compatibility patches applied, the Hunyuan texture extension
 compiled, Blender as a Python module, and every workflow already in the editor
 sidebar.
 
-It is about 28GB (`docker images`, 0.1.10, 2026-10-06) and does **not** contain model weights.
+It is about 28GB (`docker images`, 0.1.12, 2026-10-24) and does **not** contain model weights.
 
 ```
 ghcr.io/xander-rudolph/game-asset-engine-comfy:0.1.1
@@ -104,6 +104,22 @@ Or have the container fetch the core group itself on boot (about 20GB):
 ```sh
 ASSET_ENGINE_FETCH_MODELS=1 docker compose --profile packaged up -d
 ```
+
+From image 0.1.11, name other groups in `ASSET_ENGINE_FETCH_GROUPS` to have those fetched too, and
+put both lines in `.env` to have it happen on every start. A file already there
+is not fetched again, because the weights land in `MODELS_DIR`:
+
+```sh
+ASSET_ENGINE_FETCH_MODELS=1
+ASSET_ENGINE_FETCH_GROUPS=core krea2
+```
+
+Only `core` is fetched unless you name more, because each model's licence binds
+you from the moment it downloads; Krea 2's licence caps commercial use at 1
+million dollars of company revenue a year ([licensing](/guide/licensing#krea-2)).
+Weights are never baked into the image: compose mounts `MODELS_DIR` over
+`/app/models`, which would hide them, and an image carrying Krea 2 would be a
+distribution of it under its licence.
 
 ## Checking it actually works
 

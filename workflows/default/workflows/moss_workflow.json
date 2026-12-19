@@ -1,0 +1,3720 @@
+{
+ "id": "moss_workflow",
+ "revision": 0,
+ "last_node_id": 30068,
+ "last_link_id": 300084,
+ "nodes": [
+  {
+   "id": 30000,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    560,
+    60
+   ],
+   "size": [
+    620,
+    300
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      300002
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "A weathered stone golem overgrown with moss, a single creature standing upright, the whole figure visible from head to feet in a three-quarter view. Even flat studio lighting, a plain neutral grey background and no cast shadow. Painted game asset concept art with a crisp, readable silhouette and sharp detail."
+   ],
+   "title": "Prompt (Stage 1)"
+  },
+  {
+   "id": 30001,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    560,
+    400
+   ],
+   "size": [
+    620,
+    300
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      300017
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "Replace only the shoulder pauldron on the left of the image with a plain rounded steel pauldron edged in dark leather, keeping the pose, armour, colours and background identical."
+   ],
+   "title": "Edit instruction (Stage 2)"
+  },
+  {
+   "id": 30002,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    560,
+    740
+   ],
+   "size": [
+    620,
+    300
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      300036
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "The weathered stone golem walks slowly on the spot, lifting each foot in turn and swinging its arms, the whole figure staying in frame from head to feet. The camera is fixed and the plain grey background does not change."
+   ],
+   "title": "Motion prompt (Stage 3)"
+  },
+  {
+   "id": 30003,
+   "type": "PrimitiveInt",
+   "pos": [
+    560,
+    1080
+   ],
+   "size": [
+    620,
+    80
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      300005,
+      300067
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    1,
+    "fixed"
+   ],
+   "title": "Takes per image stage (each queue of Stages 1 and 2; two MOSS images at once are not measured on a 16 GB card)"
+  },
+  {
+   "id": 30004,
+   "type": "VAELoader",
+   "pos": [
+    1020,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      300013
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "flux2-vae_small.safetensors"
+   ]
+  },
+  {
+   "id": 30005,
+   "type": "UNETLoader",
+   "pos": [
+    1020,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300000
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "qwen_image_edit_2509_fp8_e4m3fn.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 30006,
+   "type": "CLIPLoader",
+   "pos": [
+    1020,
+    3362
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      300016,
+      300020
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "qwen_image",
+    "default"
+   ]
+  },
+  {
+   "id": 30007,
+   "type": "VAELoader",
+   "pos": [
+    1020,
+    3568
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      300018,
+      300021,
+      300024,
+      300030
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ]
+  },
+  {
+   "id": 30008,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    1480,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300000
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300001
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    3.0
+   ]
+  },
+  {
+   "id": 30009,
+   "type": "CFGNorm",
+   "pos": [
+    1940,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300001
+    }
+   ],
+   "outputs": [
+    {
+     "name": "patched_model",
+     "type": "MODEL",
+     "links": [
+      300025
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CFGNorm"
+   },
+   "widgets_values": [
+    1.0,
+    false
+   ]
+  },
+  {
+   "id": 30010,
+   "type": "CLIPLoader",
+   "pos": [
+    1020,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      300037,
+      300038
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+    "wan",
+    "default"
+   ]
+  },
+  {
+   "id": 30011,
+   "type": "UNETLoader",
+   "pos": [
+    1020,
+    4532
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 56,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300032
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 30012,
+   "type": "UNETLoader",
+   "pos": [
+    1020,
+    4710
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 61,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300033
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 30013,
+   "type": "VAELoader",
+   "pos": [
+    1020,
+    4888
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 65,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      300041,
+      300052
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "wan_2.1_vae.safetensors"
+   ]
+  },
+  {
+   "id": 30014,
+   "type": "LoadImage",
+   "pos": [
+    1020,
+    1940
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300058,
+      300062,
+      300073,
+      300082
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png"
+   ]
+  },
+  {
+   "id": 30015,
+   "type": "MOSSImageHFDiTLoader",
+   "pos": [
+    1020,
+    2442
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300006
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MOSSImageHFDiTLoader"
+   },
+   "widgets_values": [
+    "/app/models/diffusion_models/MOSS-Image-SFT",
+    "default"
+   ]
+  },
+  {
+   "id": 30016,
+   "type": "MOSSImageCLIPLoader",
+   "pos": [
+    1020,
+    2620
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      300003,
+      300004
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "MOSSImageCLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3.5_9b_int8_convrot.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 30017,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1480,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 300002
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300003
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300009
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30018,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1480,
+    2436
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300004
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300010
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "nsfw, worst quality, bad anatomy, watermark, jpeg artifact"
+   ]
+  },
+  {
+   "id": 30019,
+   "type": "EmptyFlux2LatentImage",
+   "pos": [
+    1020,
+    2798
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "batch_size",
+     "type": "INT",
+     "widget": {
+      "name": "batch_size"
+     },
+     "link": 300005
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300011
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptyFlux2LatentImage"
+   },
+   "widgets_values": [
+    864,
+    1152
+   ]
+  },
+  {
+   "id": 30020,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    1480,
+    2586
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300006
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300007
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    5.0
+   ]
+  },
+  {
+   "id": 30021,
+   "type": "SkipLayerGuidanceDiTSimple",
+   "pos": [
+    1940,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300007
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300008
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SkipLayerGuidanceDiTSimple"
+   },
+   "widgets_values": [
+    "",
+    "22",
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "id": 30022,
+   "type": "KSampler",
+   "pos": [
+    2400,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300008
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 300009
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 300010
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 300011
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300012
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    50,
+    3.0,
+    "euler",
+    "sgm_uniform",
+    1.0
+   ]
+  },
+  {
+   "id": 30023,
+   "type": "VAEDecode",
+   "pos": [
+    2860,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 300012
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300013
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300014,
+      300064
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30024,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    2292
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300014
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "moss_concept"
+   ]
+  },
+  {
+   "id": 30025,
+   "type": "FluxKontextImageScale",
+   "pos": [
+    1020,
+    3718
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 300015
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300019,
+      300022,
+      300023,
+      300069
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FluxKontextImageScale"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30026,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    1480,
+    3334
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300016
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 300017
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300018
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 300019
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300026
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30027,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    1480,
+    3566
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300020
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300021
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 300022
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300027
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus"
+   },
+   "widgets_values": [
+    ""
+   ]
+  },
+  {
+   "id": 30028,
+   "type": "VAEEncode",
+   "pos": [
+    1480,
+    3804
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "pixels",
+     "type": "IMAGE",
+     "link": 300023
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300024
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300066
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30029,
+   "type": "KSampler",
+   "pos": [
+    2400,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300025
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 300026
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 300027
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 300028
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300029
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    0,
+    "randomize",
+    20,
+    4.0,
+    "euler",
+    "simple",
+    1.0
+   ]
+  },
+  {
+   "id": 30030,
+   "type": "VAEDecode",
+   "pos": [
+    2860,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 300029
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300030
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300031,
+      300065
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30031,
+   "type": "SaveImage",
+   "pos": [
+    3320,
+    3184
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300031
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "moss_edit"
+   ]
+  },
+  {
+   "id": 30032,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1480,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300032
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300034
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors",
+    0.0
+   ]
+  },
+  {
+   "id": 30033,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1480,
+    4504
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300033
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300035
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors",
+    0.0
+   ]
+  },
+  {
+   "id": 30034,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    1940,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 48,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300034
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300043
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    8.0
+   ]
+  },
+  {
+   "id": 30035,
+   "type": "ModelSamplingSD3",
+   "pos": [
+    1940,
+    4476
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300035
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      300047
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingSD3"
+   },
+   "widgets_values": [
+    8.0
+   ]
+  },
+  {
+   "id": 30036,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1480,
+    4682
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 60,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "text",
+     "type": "STRING",
+     "widget": {
+      "name": "text"
+     },
+     "link": 300036
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300037
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300039
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30037,
+   "type": "CLIPTextEncode",
+   "pos": [
+    1480,
+    4826
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 64,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 300038
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      300040
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    "\u8272\u8c03\u8273\u4e3d\uff0c\u8fc7\u66dd\uff0c\u9759\u6001\uff0c\u7ec6\u8282\u6a21\u7cca\u4e0d\u6e05\uff0c\u5b57\u5e55\uff0c\u98ce\u683c\uff0c\u4f5c\u54c1\uff0c\u753b\u4f5c\uff0c\u753b\u9762\uff0c\u9759\u6b62\uff0c\u6574\u4f53\u53d1\u7070\uff0c\u6700\u5dee\u8d28\u91cf\uff0c\u4f4e\u8d28\u91cf\uff0cJPEG\u538b\u7f29\u6b8b\u7559\uff0c\u4e11\u964b\u7684\uff0c\u6b8b\u7f3a\u7684\uff0c\u591a\u4f59\u7684\u624b\u6307\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u624b\u90e8\uff0c\u753b\u5f97\u4e0d\u597d\u7684\u8138\u90e8\uff0c\u7578\u5f62\u7684\uff0c\u6bc1\u5bb9\u7684\uff0c\u5f62\u6001\u7578\u5f62\u7684\u80a2\u4f53\uff0c\u624b\u6307\u878d\u5408\uff0c\u9759\u6b62\u4e0d\u52a8\u7684\u753b\u9762\uff0c\u6742\u4e71\u7684\u80cc\u666f\uff0c\u4e09\u6761\u817f\uff0c\u80cc\u666f\u4eba\u5f88\u591a\uff0c\u5012\u7740\u8d70"
+   ]
+  },
+  {
+   "id": 30038,
+   "type": "WanImageToVideo",
+   "pos": [
+    1940,
+    4626
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 300039
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 300040
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300041
+    },
+    {
+     "name": "clip_vision_output",
+     "type": "CLIP_VISION_OUTPUT",
+     "link": null
+    },
+    {
+     "name": "start_image",
+     "type": "IMAGE",
+     "link": 300042
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      300044,
+      300048,
+      300077
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "links": [
+      300045,
+      300049
+     ],
+     "slot_index": 1
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      300046
+     ],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "WanImageToVideo"
+   },
+   "widgets_values": [
+    480,
+    640,
+    81,
+    1
+   ]
+  },
+  {
+   "id": 30039,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    2400,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300043
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 300044
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 300045
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 300046
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300050
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced"
+   },
+   "widgets_values": [
+    "enable",
+    0,
+    "randomize",
+    20,
+    3.5,
+    "euler",
+    "simple",
+    0,
+    10,
+    "enable"
+   ]
+  },
+  {
+   "id": 30040,
+   "type": "KSamplerAdvanced",
+   "pos": [
+    2860,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 300047
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 300048
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 300049
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 300050
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300051
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSamplerAdvanced"
+   },
+   "widgets_values": [
+    "disable",
+    0,
+    "randomize",
+    20,
+    3.5,
+    "euler",
+    "simple",
+    10,
+    10000,
+    "disable"
+   ]
+  },
+  {
+   "id": 30041,
+   "type": "VAEDecode",
+   "pos": [
+    3320,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 300051
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 300052
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300053,
+      300054,
+      300055
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30042,
+   "type": "SaveWEBM",
+   "pos": [
+    3780,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 52,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300053
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveWEBM"
+   },
+   "widgets_values": [
+    "video/moss_animate",
+    "vp9",
+    16.0,
+    13.33
+   ]
+  },
+  {
+   "id": 30043,
+   "type": "SaveAnimatedWEBP",
+   "pos": [
+    3780,
+    4560
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300054
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveAnimatedWEBP"
+   },
+   "widgets_values": [
+    "video/moss_animate",
+    16.0,
+    false,
+    80,
+    "default"
+   ]
+  },
+  {
+   "id": 30044,
+   "type": "ImageFromBatch",
+   "pos": [
+    3780,
+    4822
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 63,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 300055
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300056
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageFromBatch"
+   },
+   "widgets_values": [
+    80,
+    1
+   ]
+  },
+  {
+   "id": 30045,
+   "type": "SaveImage",
+   "pos": [
+    4240,
+    4326
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300056
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "moss_animate_last"
+   ]
+  },
+  {
+   "id": 30046,
+   "type": "LoadImageOutput",
+   "pos": [
+    40,
+    1340
+   ],
+   "size": [
+    400,
+    420
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300059,
+      300075
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImageOutput"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "2. Edit: image to edit"
+  },
+  {
+   "id": 30047,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    40,
+    3184
+   ],
+   "size": [
+    400,
+    148
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 300057
+    },
+    {
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 300058
+    },
+    {
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": 300059
+    },
+    {
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "label": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300015
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Any Switch (rgthree)"
+   },
+   "widgets_values": [],
+   "title": "2. Edit takes"
+  },
+  {
+   "id": 30048,
+   "type": "PrimitiveString",
+   "pos": [
+    40,
+    4036
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      300070,
+      300074
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveString"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "2. Edit takes: flag, active while its stage is off"
+  },
+  {
+   "id": 30049,
+   "type": "LoadImageOutput",
+   "pos": [
+    480,
+    1340
+   ],
+   "size": [
+    400,
+    420
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300063,
+      300084
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImageOutput"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "3. Animate: start frame"
+  },
+  {
+   "id": 30050,
+   "type": "Any Switch (rgthree)",
+   "pos": [
+    40,
+    4326
+   ],
+   "size": [
+    400,
+    170
+   ],
+   "flags": {},
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "any_01",
+     "type": "IMAGE",
+     "link": 300060
+    },
+    {
+     "name": "any_02",
+     "type": "IMAGE",
+     "link": 300061
+    },
+    {
+     "name": "any_03",
+     "type": "IMAGE",
+     "link": 300062
+    },
+    {
+     "name": "any_04",
+     "type": "IMAGE",
+     "link": 300063
+    },
+    {
+     "name": "any_05",
+     "type": "IMAGE",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "*",
+     "label": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      300042
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Any Switch (rgthree)"
+   },
+   "widgets_values": [],
+   "title": "3. Animate takes"
+  },
+  {
+   "id": 30051,
+   "type": "PrimitiveString",
+   "pos": [
+    40,
+    5222
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 68,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      300078,
+      300083
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveString"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "3. Animate takes: flag, active while its stage is off"
+  },
+  {
+   "id": 30052,
+   "type": "Image Filter",
+   "pos": [
+    3320,
+    2442
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300064
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "link": null
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      300057,
+      300061,
+      300072,
+      300081
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "links": [],
+     "slot_index": 1
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 2
+    },
+    {
+     "name": "extra1",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 3
+    },
+    {
+     "name": "extra2",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 4
+    },
+    {
+     "name": "extra3",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 5
+    },
+    {
+     "name": "indexes",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 6
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Filter"
+   },
+   "widgets_values": [
+    3600,
+    "send first",
+    "",
+    "1. Concept: click the take to carry on with, then Send. Escape cancels the queue.",
+    "",
+    "",
+    "",
+    0,
+    "",
+    1,
+    "ding.mp3"
+   ],
+   "title": "1. Concept: pick the take"
+  },
+  {
+   "id": 30053,
+   "type": "Image Filter",
+   "pos": [
+    3320,
+    3334
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 32,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 300065
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "link": null
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      300060,
+      300080
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "latents",
+     "type": "LATENT",
+     "links": [],
+     "slot_index": 1
+    },
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 2
+    },
+    {
+     "name": "extra1",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 3
+    },
+    {
+     "name": "extra2",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 4
+    },
+    {
+     "name": "extra3",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 5
+    },
+    {
+     "name": "indexes",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 6
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Filter"
+   },
+   "widgets_values": [
+    3600,
+    "send first",
+    "",
+    "2. Edit: click the take to carry on with, then Send. Escape cancels the queue.",
+    "",
+    "",
+    "",
+    0,
+    "",
+    1,
+    "ding.mp3"
+   ],
+   "title": "2. Edit: pick the take"
+  },
+  {
+   "id": 30054,
+   "type": "RepeatLatentBatch",
+   "pos": [
+    1940,
+    3362
+   ],
+   "size": [
+    400,
+    120
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 2,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 300066
+    },
+    {
+     "name": "amount",
+     "type": "INT",
+     "widget": {
+      "name": "amount"
+     },
+     "link": 300067
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      300028
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "RepeatLatentBatch"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 30055,
+   "type": "Mute / Bypass Relay (rgthree)",
+   "pos": [
+    40,
+    3726
+   ],
+   "size": [
+    400,
+    104
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 40,
+   "mode": 0,
+   "title": "2. Edit takes: flag on while every stage reading it is off",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "edit",
+     "type": "*",
+     "link": 300069
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "REPEATER",
+     "dir": 4,
+     "shape": 5,
+     "type": "_NODE_REPEATER_",
+     "links": [
+      300068
+     ],
+     "color_on": "#Fc0",
+     "color_off": "#a80"
+    }
+   ],
+   "properties": {
+    "on_muted_inputs": "ACTIVE",
+    "on_bypassed_inputs": "ACTIVE",
+    "on_any_active_inputs": "MUTE"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 30056,
+   "type": "Mute / Bypass Repeater (rgthree)",
+   "pos": [
+    40,
+    3870
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "title": "2. Edit takes: flag switch",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "Mute / Bypass Relay (rgthree)",
+     "type": "*",
+     "link": 300068
+    },
+    {
+     "dir": 3,
+     "name": "flag",
+     "type": "*",
+     "link": 300070
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": null
+  },
+  {
+   "id": 30057,
+   "type": "Mute / Bypass Relay (rgthree)",
+   "pos": [
+    40,
+    3372
+   ],
+   "size": [
+    400,
+    148
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 35,
+   "mode": 0,
+   "title": "2. Edit takes: picker off while a source is on or its stage is off",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "moss",
+     "type": "*",
+     "link": 300072
+    },
+    {
+     "dir": 3,
+     "name": "own_image",
+     "type": "*",
+     "link": 300073
+    },
+    {
+     "dir": 3,
+     "name": "stage off",
+     "type": "*",
+     "link": 300074
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "REPEATER",
+     "dir": 4,
+     "shape": 5,
+     "type": "_NODE_REPEATER_",
+     "links": [
+      300071
+     ],
+     "color_on": "#Fc0",
+     "color_off": "#a80"
+    }
+   ],
+   "properties": {
+    "on_muted_inputs": "ACTIVE",
+    "on_bypassed_inputs": "ACTIVE",
+    "on_any_active_inputs": "MUTE"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 30058,
+   "type": "Mute / Bypass Repeater (rgthree)",
+   "pos": [
+    40,
+    3560
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 36,
+   "mode": 0,
+   "title": "2. Edit takes: picker switch",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "Mute / Bypass Relay (rgthree)",
+     "type": "*",
+     "link": 300071
+    },
+    {
+     "dir": 3,
+     "name": "picker",
+     "type": "*",
+     "link": 300075
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": null
+  },
+  {
+   "id": 30059,
+   "type": "Mute / Bypass Relay (rgthree)",
+   "pos": [
+    40,
+    4912
+   ],
+   "size": [
+    400,
+    104
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 66,
+   "mode": 0,
+   "title": "3. Animate takes: flag on while every stage reading it is off",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "animate",
+     "type": "*",
+     "link": 300077
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "REPEATER",
+     "dir": 4,
+     "shape": 5,
+     "type": "_NODE_REPEATER_",
+     "links": [
+      300076
+     ],
+     "color_on": "#Fc0",
+     "color_off": "#a80"
+    }
+   ],
+   "properties": {
+    "on_muted_inputs": "ACTIVE",
+    "on_bypassed_inputs": "ACTIVE",
+    "on_any_active_inputs": "MUTE"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 30060,
+   "type": "Mute / Bypass Repeater (rgthree)",
+   "pos": [
+    40,
+    5056
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 67,
+   "mode": 0,
+   "title": "3. Animate takes: flag switch",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "Mute / Bypass Relay (rgthree)",
+     "type": "*",
+     "link": 300076
+    },
+    {
+     "dir": 3,
+     "name": "flag",
+     "type": "*",
+     "link": 300078
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": null
+  },
+  {
+   "id": 30061,
+   "type": "Mute / Bypass Relay (rgthree)",
+   "pos": [
+    40,
+    4536
+   ],
+   "size": [
+    400,
+    170
+   ],
+   "flags": {
+    "collapsed": false
+   },
+   "order": 57,
+   "mode": 0,
+   "title": "3. Animate takes: picker off while a source is on or its stage is off",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "edit",
+     "type": "*",
+     "link": 300080
+    },
+    {
+     "dir": 3,
+     "name": "moss",
+     "type": "*",
+     "link": 300081
+    },
+    {
+     "dir": 3,
+     "name": "own_image",
+     "type": "*",
+     "link": 300082
+    },
+    {
+     "dir": 3,
+     "name": "stage off",
+     "type": "*",
+     "link": 300083
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "REPEATER",
+     "dir": 4,
+     "shape": 5,
+     "type": "_NODE_REPEATER_",
+     "links": [
+      300079
+     ],
+     "color_on": "#Fc0",
+     "color_off": "#a80"
+    }
+   ],
+   "properties": {
+    "on_muted_inputs": "ACTIVE",
+    "on_bypassed_inputs": "ACTIVE",
+    "on_any_active_inputs": "MUTE"
+   },
+   "widgets_values": null
+  },
+  {
+   "id": 30062,
+   "type": "Mute / Bypass Repeater (rgthree)",
+   "pos": [
+    40,
+    4746
+   ],
+   "size": [
+    400,
+    90
+   ],
+   "flags": {},
+   "order": 62,
+   "mode": 0,
+   "title": "3. Animate takes: picker switch",
+   "inputs": [
+    {
+     "dir": 3,
+     "name": "Mute / Bypass Relay (rgthree)",
+     "type": "*",
+     "link": 300079
+    },
+    {
+     "dir": 3,
+     "name": "picker",
+     "type": "*",
+     "link": 300084
+    },
+    {
+     "dir": 3,
+     "name": "",
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": null
+  },
+  {
+   "id": 30063,
+   "type": "MarkdownNote",
+   "pos": [
+    40,
+    60
+   ],
+   "size": [
+    480,
+    820
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "## MOSS pipeline\n\nThe image and video half of the pipeline on MOSS-Image SFT, OpenMOSS's 5B\ntext-to-image model: a concept from the prompt, an edit of it, and five seconds\nof video. OpenMOSS publishes no model for editing or for image to video, so\nStage 2 is Qwen-Image-Edit 2509 and Stage 3 is Wan 2.2, the same stages as in\nasset_workflow.json.\n\n**Apache-2.0 end to end.** MOSS-Image SFT, its Qwen3.5 text encoder, its FLUX.2\nVAE and OpenMOSS's loader nodes are Apache-2.0, as Qwen-Image-Edit 2509 and Wan\n2.2 are. No revenue cap, no territory clause, nothing to review before an image\nships. See docs/guide/licensing.\n\n**What Stage 1 is for.** Rendered text and layout. Put the sign, the label or\nthe poster copy in double quotes inside the prompt and it is drawn as written,\nEnglish or Chinese; a line break in the prompt is a line break in the picture.\nTo place things in boxes, the prompt can be the JSON layout that OpenMOSS's\nUSERGUIDE.md describes. Sentences work, and so do tag sequences in OpenMOSS's\norder: quality, score, meta, year, character, series, artist, general. Do not\nbe brief: cfg 3, in the stage's Sampler, is their setting for a long prompt,\nand a short one wants more, up to 6. The stage's Negative holds the tags they\nrecommend, and it steers, because cfg is above 1.\n\nWrite the subject in **Prompt**, switch stages on in the **Stages** panel, and\nqueue. Only Stage 1, Concept, is on when the graph opens.\n\n**Handing over.** Each stage takes its input from the nearest stage above it\nthat is on. With Concept, Edit and Animate all on, one queue goes from the\nprompt to a video. To start from your own art, switch on **0. Your image** and\nleave Concept off.\n\n**Takes and picks.** Stages 1 and 2 make **Takes** images per queue and save\nthem all. Takes opens at 1: one MOSS image at 864x1152 peaked at 11,208 MiB of\nthe 16 GB reference card's 16,066 (2026-10-24), and two at once are not\nmeasured. When a stage below is on, the queue pauses after the stage, shows the\ntakes, and carries on with the one you click and Send, or just Send when there is one take, which is selected already. Escape cancels the\nqueue; left alone for an hour it carries on with the first take. A stage with\nnothing below it on never pauses.\n\n**Picking up at any stage.** The **Stage inputs** row holds one picker per\nstage that reads an image. A picker is read only when its stage is on and no\nstage above it is on, and is muted otherwise. Its refresh arrow selects the\nnewest file in `output/`, where the stages save as `moss_<stage>_NNNNN_.png`;\nthe video goes to `output/video/`.\n\n**Seeds** are set to randomise, so each queue of a stage is a new take.\n\n**Models.** No loader is shared between these three stages, so each sits in\nits own stage, runs only while that stage is on, and there is no Models group.\n\n**Memory, on a 16 GB card and a 31 GB host.** Concept at 864x1152 took 84.9 s\nwith every load from disk included, the 50 steps at 1.57 s each, and peaked at\n11,208 MiB (2026-10-24): the DiT loads whole (9,694 MB in the server log) once\nthe text encoder (8,061 MB) has been unloaded. Keep the canvas between 1 and 2\nmillion pixels, in multiples of 16; a 2M-pixel canvas is not measured. The edit\nmodel is 19.0 GiB with an 8.7 GiB encoder, and Wan's two experts 13.3 GiB each\n(file sizes). A queue that runs every stage loads them in turn: not yet run on\nthe reference machine.\n\n**3. Animate** keeps the settings that ran on the 16 GB reference card: 480x640\nand 20 steps, with the 4-step LoRAs in the graph at strength 0.\n\nBuilt by scripts/build_asset_workflow.py from the graphs in workflows/api/.\nChange those, not this."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 30064,
+   "type": "Fast Groups Muter (rgthree)",
+   "pos": [
+    1220,
+    60
+   ],
+   "size": [
+    440,
+    160
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "title": "Stages 0 to 3",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "OPT_CONNECTION",
+     "type": "*",
+     "links": null
+    }
+   ],
+   "properties": {
+    "matchColors": "",
+    "matchTitle": "^(0|1|2|3)\\. ",
+    "showNav": true,
+    "showAllGraphs": true,
+    "sort": "position",
+    "customSortAlphabet": "",
+    "toggleRestriction": "default"
+   }
+  },
+  {
+   "id": 30065,
+   "type": "Note",
+   "pos": [
+    560,
+    1940
+   ],
+   "size": [
+    420,
+    154
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "Concept art you already have. Upload it here, or pick a file\nalready in input/. With this stage on and Concept off, Edit and\nAnimate start from it."
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 30066,
+   "type": "Note",
+   "pos": [
+    560,
+    2292
+   ],
+   "size": [
+    420,
+    664
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CONCEPT WITH TEXT IN IT -- MOSS-Image SFT, 50 steps (85s measured)\n\nApache-2.0 end to end: weights, text encoder, VAE and node pack.  No\nrevenue cap, no territory clause, nothing to review before an image\nships.\n\nWhat it is for: rendered text and layout.  Put the sign, the label or\nthe poster copy in double quotes inside the prompt and it is drawn as\nwritten, English or Chinese; a line break in the prompt is a line\nbreak in the picture.  To place things in boxes, the prompt can be\nthe JSON layout that OpenMOSS's USERGUIDE.md describes.\n\nSentences work, and so do tag sequences in OpenMOSS's order: quality,\nscore, meta, year, character, series, artist, general.  Do not be\nbrief: cfg 3 is their setting for a long prompt, and a short one\nwants more, up to 6.  The negative holds the tags they recommend, and\nit steers, because cfg is above 1.\n\nShift 5 comes from the ModelSamplingSD3 node, and the skip-layer node\nmust stay after it.  Skipping layer 22 on the negative pass is their\nrecommendation; 24 and 26 also work, and none at all looks more\nphotographic but can lose detail.  Change the seed in KSampler to\nreroll.\n\nOn the 16 GB card, 864x1152 took 84.9 s with every load included,\nthe 50 steps at 1.57 s each, and peaked at 11,208 MiB (2026-10-24).\nThe DiT is read from OpenMOSS's own transformer folder, in bf16, by\nthe HF DiT node: Comfy-Org's single-file repacks fuse q, k and v\nfor ComfyUI's native model and this pack cannot read them.\n\nNeeds:  scripts/fetch_models.py --download --group moss\n\n(From workflows/api/txt2img_moss.json.)"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 30067,
+   "type": "Note",
+   "pos": [
+    560,
+    3184
+   ],
+   "size": [
+    420,
+    307
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CHARACTER EDIT -- Qwen-Image-Edit 2509\n\nLoad the image to change in LoadImage, then say what to change in the\nTextEncodeQwenImageEditPlus 'prompt' box -- an instruction, not a\ndescription: \"replace the pauldron on the left of the image with a plain\nsteel pauldron\", not \"a figure with a steel pauldron\".\n\nDenoise is a cliff, not a slider.  Below about 0.75 nothing moves;\nabove it the whole figure is redrawn.  If the edit will not take, it is\nusually the prompt, not the number.\n\n(From workflows/api/img_edit_qwen.json.)"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 30068,
+   "type": "Note",
+   "pos": [
+    560,
+    4326
+   ],
+   "size": [
+    420,
+    545
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 2,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "CONCEPT -> VIDEO -- Wan 2.2 image to video, 14B (604.7s measured)\n\nFive seconds (81 frames at 16 fps) of the start image moving, as a\nWEBM and an animated WEBP under output/video/, plus the last frame as\na PNG.  Two fp8 experts take turns: high noise for the first ten\nsteps, low noise for the last ten.\n\nThe defaults are what ran on the reference 16 GB card on 2026-10-02:\n480x640, 20 steps, cfg 3.5, the lightx2v 4-step LoRAs in the graph at\nstrength 0, which the server skips.  At strength 1 (then set both\nsamplers to 4 steps, cfg 1, split at step 2) that card ran out of GPU\nmemory four times: merging a LoRA into fp8 weights needs float copies\nof each weight on the card, and there was no room.\n\nThe start image is squeezed to width x height.  480x640 keeps the 3:4\nof a 1104x1472 concept; square would flatten a standing figure, and\n624x832 with the LoRAs on ran out of memory in the forward pass\n(without them, not tried).\n\nWrite the MOTION in the prompt, not the subject again: what moves, how\nfast, and that the camera and background stay put.\n\nThis makes a video.  Nothing in this image turns it into a clip for a\nrig: docs/reference/video-mocap.md is the state of that.\n\n(From workflows/api/img2video_wan22.json.)"
+   ],
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   300000,
+   30005,
+   0,
+   30008,
+   0,
+   "MODEL"
+  ],
+  [
+   300001,
+   30008,
+   0,
+   30009,
+   0,
+   "MODEL"
+  ],
+  [
+   300002,
+   30000,
+   0,
+   30017,
+   0,
+   "STRING"
+  ],
+  [
+   300003,
+   30016,
+   0,
+   30017,
+   1,
+   "CLIP"
+  ],
+  [
+   300004,
+   30016,
+   0,
+   30018,
+   0,
+   "CLIP"
+  ],
+  [
+   300005,
+   30003,
+   0,
+   30019,
+   0,
+   "INT"
+  ],
+  [
+   300006,
+   30015,
+   0,
+   30020,
+   0,
+   "MODEL"
+  ],
+  [
+   300007,
+   30020,
+   0,
+   30021,
+   0,
+   "MODEL"
+  ],
+  [
+   300008,
+   30021,
+   0,
+   30022,
+   0,
+   "MODEL"
+  ],
+  [
+   300009,
+   30017,
+   0,
+   30022,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   300010,
+   30018,
+   0,
+   30022,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   300011,
+   30019,
+   0,
+   30022,
+   3,
+   "LATENT"
+  ],
+  [
+   300012,
+   30022,
+   0,
+   30023,
+   0,
+   "LATENT"
+  ],
+  [
+   300013,
+   30004,
+   0,
+   30023,
+   1,
+   "VAE"
+  ],
+  [
+   300014,
+   30023,
+   0,
+   30024,
+   0,
+   "IMAGE"
+  ],
+  [
+   300015,
+   30047,
+   0,
+   30025,
+   0,
+   "IMAGE"
+  ],
+  [
+   300016,
+   30006,
+   0,
+   30026,
+   0,
+   "CLIP"
+  ],
+  [
+   300017,
+   30001,
+   0,
+   30026,
+   1,
+   "STRING"
+  ],
+  [
+   300018,
+   30007,
+   0,
+   30026,
+   2,
+   "VAE"
+  ],
+  [
+   300019,
+   30025,
+   0,
+   30026,
+   3,
+   "IMAGE"
+  ],
+  [
+   300020,
+   30006,
+   0,
+   30027,
+   0,
+   "CLIP"
+  ],
+  [
+   300021,
+   30007,
+   0,
+   30027,
+   1,
+   "VAE"
+  ],
+  [
+   300022,
+   30025,
+   0,
+   30027,
+   2,
+   "IMAGE"
+  ],
+  [
+   300023,
+   30025,
+   0,
+   30028,
+   0,
+   "IMAGE"
+  ],
+  [
+   300024,
+   30007,
+   0,
+   30028,
+   1,
+   "VAE"
+  ],
+  [
+   300025,
+   30009,
+   0,
+   30029,
+   0,
+   "MODEL"
+  ],
+  [
+   300026,
+   30026,
+   0,
+   30029,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   300027,
+   30027,
+   0,
+   30029,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   300028,
+   30054,
+   0,
+   30029,
+   3,
+   "LATENT"
+  ],
+  [
+   300029,
+   30029,
+   0,
+   30030,
+   0,
+   "LATENT"
+  ],
+  [
+   300030,
+   30007,
+   0,
+   30030,
+   1,
+   "VAE"
+  ],
+  [
+   300031,
+   30030,
+   0,
+   30031,
+   0,
+   "IMAGE"
+  ],
+  [
+   300032,
+   30011,
+   0,
+   30032,
+   0,
+   "MODEL"
+  ],
+  [
+   300033,
+   30012,
+   0,
+   30033,
+   0,
+   "MODEL"
+  ],
+  [
+   300034,
+   30032,
+   0,
+   30034,
+   0,
+   "MODEL"
+  ],
+  [
+   300035,
+   30033,
+   0,
+   30035,
+   0,
+   "MODEL"
+  ],
+  [
+   300036,
+   30002,
+   0,
+   30036,
+   0,
+   "STRING"
+  ],
+  [
+   300037,
+   30010,
+   0,
+   30036,
+   1,
+   "CLIP"
+  ],
+  [
+   300038,
+   30010,
+   0,
+   30037,
+   0,
+   "CLIP"
+  ],
+  [
+   300039,
+   30036,
+   0,
+   30038,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   300040,
+   30037,
+   0,
+   30038,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   300041,
+   30013,
+   0,
+   30038,
+   2,
+   "VAE"
+  ],
+  [
+   300042,
+   30050,
+   0,
+   30038,
+   4,
+   "IMAGE"
+  ],
+  [
+   300043,
+   30034,
+   0,
+   30039,
+   0,
+   "MODEL"
+  ],
+  [
+   300044,
+   30038,
+   0,
+   30039,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   300045,
+   30038,
+   1,
+   30039,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   300046,
+   30038,
+   2,
+   30039,
+   3,
+   "LATENT"
+  ],
+  [
+   300047,
+   30035,
+   0,
+   30040,
+   0,
+   "MODEL"
+  ],
+  [
+   300048,
+   30038,
+   0,
+   30040,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   300049,
+   30038,
+   1,
+   30040,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   300050,
+   30039,
+   0,
+   30040,
+   3,
+   "LATENT"
+  ],
+  [
+   300051,
+   30040,
+   0,
+   30041,
+   0,
+   "LATENT"
+  ],
+  [
+   300052,
+   30013,
+   0,
+   30041,
+   1,
+   "VAE"
+  ],
+  [
+   300053,
+   30041,
+   0,
+   30042,
+   0,
+   "IMAGE"
+  ],
+  [
+   300054,
+   30041,
+   0,
+   30043,
+   0,
+   "IMAGE"
+  ],
+  [
+   300055,
+   30041,
+   0,
+   30044,
+   0,
+   "IMAGE"
+  ],
+  [
+   300056,
+   30044,
+   0,
+   30045,
+   0,
+   "IMAGE"
+  ],
+  [
+   300057,
+   30052,
+   0,
+   30047,
+   0,
+   "IMAGE"
+  ],
+  [
+   300058,
+   30014,
+   0,
+   30047,
+   1,
+   "IMAGE"
+  ],
+  [
+   300059,
+   30046,
+   0,
+   30047,
+   2,
+   "IMAGE"
+  ],
+  [
+   300060,
+   30053,
+   0,
+   30050,
+   0,
+   "IMAGE"
+  ],
+  [
+   300061,
+   30052,
+   0,
+   30050,
+   1,
+   "IMAGE"
+  ],
+  [
+   300062,
+   30014,
+   0,
+   30050,
+   2,
+   "IMAGE"
+  ],
+  [
+   300063,
+   30049,
+   0,
+   30050,
+   3,
+   "IMAGE"
+  ],
+  [
+   300064,
+   30023,
+   0,
+   30052,
+   0,
+   "IMAGE"
+  ],
+  [
+   300065,
+   30030,
+   0,
+   30053,
+   0,
+   "IMAGE"
+  ],
+  [
+   300066,
+   30028,
+   0,
+   30054,
+   0,
+   "LATENT"
+  ],
+  [
+   300067,
+   30003,
+   0,
+   30054,
+   1,
+   "INT"
+  ],
+  [
+   300068,
+   30055,
+   0,
+   30056,
+   0,
+   "_NODE_REPEATER_"
+  ],
+  [
+   300069,
+   30025,
+   0,
+   30055,
+   0,
+   "IMAGE"
+  ],
+  [
+   300070,
+   30048,
+   0,
+   30056,
+   1,
+   "STRING"
+  ],
+  [
+   300071,
+   30057,
+   0,
+   30058,
+   0,
+   "_NODE_REPEATER_"
+  ],
+  [
+   300072,
+   30052,
+   0,
+   30057,
+   0,
+   "IMAGE"
+  ],
+  [
+   300073,
+   30014,
+   0,
+   30057,
+   1,
+   "IMAGE"
+  ],
+  [
+   300074,
+   30048,
+   0,
+   30057,
+   2,
+   "STRING"
+  ],
+  [
+   300075,
+   30046,
+   0,
+   30058,
+   1,
+   "IMAGE"
+  ],
+  [
+   300076,
+   30059,
+   0,
+   30060,
+   0,
+   "_NODE_REPEATER_"
+  ],
+  [
+   300077,
+   30038,
+   0,
+   30059,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   300078,
+   30051,
+   0,
+   30060,
+   1,
+   "STRING"
+  ],
+  [
+   300079,
+   30061,
+   0,
+   30062,
+   0,
+   "_NODE_REPEATER_"
+  ],
+  [
+   300080,
+   30053,
+   0,
+   30061,
+   0,
+   "IMAGE"
+  ],
+  [
+   300081,
+   30052,
+   0,
+   30061,
+   1,
+   "IMAGE"
+  ],
+  [
+   300082,
+   30014,
+   0,
+   30061,
+   2,
+   "IMAGE"
+  ],
+  [
+   300083,
+   30051,
+   0,
+   30061,
+   3,
+   "STRING"
+  ],
+  [
+   300084,
+   30049,
+   0,
+   30062,
+   1,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Inputs",
+   "color": "#3f789e",
+   "bounding": [
+    0,
+    0,
+    1700,
+    1240
+   ],
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Stage inputs: each is read when its stage is on and no stage above it is on, and muted otherwise",
+   "color": "#3f789e",
+   "bounding": [
+    0,
+    1280,
+    920,
+    520
+   ],
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "0. Your image: start from concept art you already have",
+   "bounding": [
+    520,
+    1880,
+    960,
+    272
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "1. Concept: MOSS-Image SFT, 50 steps, for rendered text and layout",
+   "bounding": [
+    520,
+    2232,
+    3260,
+    812
+   ],
+   "color": "#8A8",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "2. Edit: Qwen-Image-Edit 2509",
+   "bounding": [
+    520,
+    3124,
+    3260,
+    864
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 6,
+   "title": "3. Animate: Wan 2.2 image to video, five seconds",
+   "bounding": [
+    520,
+    4266,
+    4180,
+    812
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.55,
+   "offset": [
+    80,
+    80
+   ]
+  }
+ },
+ "version": 0.4
+}

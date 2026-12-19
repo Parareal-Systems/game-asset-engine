@@ -112,14 +112,17 @@ folders intact. What the use limits mean for texturing is in
 [licensing](/guide/licensing#the-licences-of-the-tools-themselves) and
 [TRELLIS](/guide/trellis#why-the-colour-is-research-only).
 
-### Six node packs added for complete_workflow.json and asset_workflow.json
+### Seven node packs added for complete_workflow.json, asset_workflow.json and txt2img_moss.json
 
-The Dockerfile clones the first five at pinned commits. The sixth,
+The Dockerfile clones six at pinned commits. The seventh,
 comfyui_controlnet_aux, is **not in the image**; see below. Their licence files were read from
-clones at those commits on 2026-09-30, and cg-image-filter's on 2026-10-02,
-**not from a built image**. All six are source, so there is no source offer to
-make; MIT and Apache-2.0 ask for the licence text to travel with the code, and
-each clone carries its own.
+clones at those commits on 2026-09-30, cg-image-filter's on 2026-10-02 and
+moss-image's on 2026-10-24, **not from a built image**. All seven are source, so
+there is no source offer to make; MIT and Apache-2.0 ask for the licence text to
+travel with the code, and each clone carries its own. moss-image is the one the
+image changes: `scripts/patch_nodes.py` removes two lines its `loaders.py` needs
+from a newer ComfyUI and writes a notice of the change at the top of the file,
+which is what Apache-2.0's section 4(b) asks of a modified file.
 
 | Pack | Commit | Licence |
 |---|---|---|
@@ -128,6 +131,7 @@ each clone carries its own.
 | cg-image-filter | `1602dbe` | Apache-2.0. Its four audio files under `js/audio/` carry no separate notice |
 | ComfyUI-GGUF | `6ea2651` | Apache-2.0 |
 | Comfyui-QwenEditUtils | `cdd4d02` | Apache-2.0 |
+| moss-image | `52b87fc` of OpenMOSS/MOSS-Image, folder `comfyui/moss-image` | Apache-2.0, with the licence text in the folder. `loaders.py` modified, with a notice |
 | comfyui_controlnet_aux | `0cd2904` | Apache-2.0 at the root, and see below. Fetched at start-up, not in the image |
 
 ::: danger One folder forbids distribution outright

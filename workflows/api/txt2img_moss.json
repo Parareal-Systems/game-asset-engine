@@ -1,0 +1,157 @@
+{
+  "_comment": "MOSS-Image SFT, OpenMOSS's 5B single-stream text-to-image DiT (arXiv 2610.23374), fine-tuned from MOSS-Image-Base on curated data. Its strengths are rendered text, English and Chinese, and layout control, which takes a JSON of boxes as the prompt (USERGUIDE.md in OpenMOSS/MOSS-Image, read 2026-10-24). Apache-2.0 throughout: the SFT card says 'The model weights and bundled inference code are released under the Apache License, Version 2.0', the Qwen3.5-9B text encoder and Black Forest Labs' FLUX.2 small decoder are Apache-2.0 too, and so is the node pack. Native ComfyUI support arrived in v0.42.0 (2026-10-18), which this image cannot reach from v0.30.2 on torch 2.6, so the loaders are OpenMOSS's own node pack, comfyui/moss-image in their repository at 52b87fc, with the two lines it needs from a newer ComfyUI patched out by scripts/patch_nodes.py. The DiT is the transformer folder of OpenMOSS's repository, in bf16, through the pack's MOSS-Image HF DiT node, because the pack keeps the q, k and v projections apart as that layout does: Comfy-Org's single-file repacks fuse them for ComfyUI's native model, and their int8 build loaded with every one of them reported missing and failed in the first forward (2026-10-24). The text encoder is Comfy-Org's int8 ConvRot Qwen3.5 9B through MOSS-Image Load Qwen3.5, and the VAE goes through ComfyUI's own loader, which detects the small decoder. The settings are the USERGUIDE's: 1M to 2M pixels in multiples of 16, 50 steps or more, cfg 3 (3 to 6, higher for a short prompt), shift 5 through ModelSamplingSD3 placed before the skip-layer node, Euler, and the negative pass skipping layer 22 (22, 24 and 26 all help, they say), with the negative tags they recommend; sgm_uniform is the scheduler of the pack's own example graph. Comfy-Org's template trades these for speed: 25 steps, cfg 2.5, er_sde with simple, and the skip over the first half of the steps only. 864x1152 is the Krea graph's 3:4 canvas at 1M pixels, with the same prompt, so the two can be compared. Run on the reference 16 GB card on 2026-10-24, in image 0.1.11 with the pack copied in: 84.9 s on ComfyUI's clock with every load from disk included, the 50 steps at 1.57 s each, and VRAM peaking at 11,208 MiB of 16,066 (nvidia-smi every 0.5 s), with the DiT loaded whole (9,694 MB in the server log) after the text encoder (8,061 MB) was unloaded. The golem came out whole, head to feet, on the grey background, with a faint ground shadow the prompt asked not to have. Not tried: a 2M-pixel canvas, two images at once, the fp8 weight_dtype of the HF DiT node, or a layout JSON prompt. Needs the moss weight group: scripts/fetch_models.py --download --group moss.",
+  "1": {
+    "class_type": "MOSSImageHFDiTLoader",
+    "inputs": {
+      "model_path": "/app/models/diffusion_models/MOSS-Image-SFT",
+      "weight_dtype": "default"
+    },
+    "_meta": {
+      "title": "MOSS-Image SFT"
+    }
+  },
+  "2": {
+    "class_type": "MOSSImageCLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3.5_9b_int8_convrot.safetensors",
+      "device": "default"
+    },
+    "_meta": {
+      "title": "MOSS-Image Text Encoder (Qwen3.5 9B)"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "A weathered stone golem overgrown with moss, a single creature standing upright, the whole figure visible from head to feet in a three-quarter view. Even flat studio lighting, a plain neutral grey background and no cast shadow. Painted game asset concept art with a crisp, readable silhouette and sharp detail."
+    },
+    "_meta": {
+      "title": "Positive"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "nsfw, worst quality, bad anatomy, watermark, jpeg artifact"
+    },
+    "_meta": {
+      "title": "Negative"
+    }
+  },
+  "5": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 864,
+      "height": 1152,
+      "batch_size": 1
+    },
+    "_meta": {
+      "title": "Latent"
+    }
+  },
+  "6": {
+    "class_type": "ModelSamplingSD3",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "shift": 5.0
+    },
+    "_meta": {
+      "title": "Shift 5"
+    }
+  },
+  "7": {
+    "class_type": "SkipLayerGuidanceDiTSimple",
+    "inputs": {
+      "model": [
+        "6",
+        0
+      ],
+      "double_layers": "",
+      "single_layers": "22",
+      "start_percent": 0.0,
+      "end_percent": 1.0
+    },
+    "_meta": {
+      "title": "Skip Layer 22 on the negative pass"
+    }
+  },
+  "8": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "7",
+        0
+      ],
+      "positive": [
+        "3",
+        0
+      ],
+      "negative": [
+        "4",
+        0
+      ],
+      "latent_image": [
+        "5",
+        0
+      ],
+      "seed": 0,
+      "steps": 50,
+      "cfg": 3.0,
+      "sampler_name": "euler",
+      "scheduler": "sgm_uniform",
+      "denoise": 1.0
+    },
+    "_meta": {
+      "title": "Sampler"
+    }
+  },
+  "9": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae_small.safetensors"
+    },
+    "_meta": {
+      "title": "FLUX.2 VAE (small decoder)"
+    }
+  },
+  "10": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "8",
+        0
+      ],
+      "vae": [
+        "9",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Decode"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "concept/moss"
+    },
+    "_meta": {
+      "title": "Save"
+    }
+  }
+}

@@ -101,6 +101,38 @@ PATCHES: list[tuple[str, str, str, str]] = [
         "custom code in pipeline.py which must be executed'. The code is the node "
         "pack's own, already on disk, so trust_remote_code=True is the intended path.",
     ),
+    (
+        "moss-image/loaders.py",
+        "import torch\nfrom comfy import (\n    conds,\n    latent_formats,\n    model_base,\n"
+        "    model_detection,\n    model_management,\n    model_patcher,\n    sd,\n"
+        "    storage,\n    utils,\n)\n",
+        "# Modified from OpenMOSS/MOSS-Image at 52b87fc for ComfyUI v0.30.2 by\n"
+        "# scripts/patch_nodes.py of game-asset-engine (2026-10-24): comfy.storage and\n"
+        "# the fast_disk argument it served are removed. Apache-2.0; see LICENSE here.\n"
+        "import torch\nfrom comfy import (\n    conds,\n    latent_formats,\n    model_base,\n"
+        "    model_detection,\n    model_management,\n    model_patcher,\n    sd,\n"
+        "    utils,\n)\n",
+        "OpenMOSS's MOSS-Image node pack is written against current ComfyUI and "
+        "imports comfy.storage, which the v0.30.2 this image pins does not have: "
+        "`from comfy import storage` raises ImportError there (image 0.1.11, "
+        "2026-10-24), and the server then registers none of the pack's nodes. The "
+        "module served one call, the fast_disk argument the next entry removes, so "
+        "the import goes. The comment at the top is the change notice Apache-2.0's "
+        "section 4(b) asks a modified file to carry. Drop both entries when the "
+        "stack moves past v0.30.2, where MOSS-Image is native from v0.42.0 and the "
+        "pack is no longer needed.",
+    ),
+    (
+        "moss-image/loaders.py",
+        "        model, load_device=device, offload_device=offload, fast_disk=storage.state_dict_fast_disk(state)\n",
+        "        model, load_device=device, offload_device=offload\n",
+        "The other half: v0.30.2's ModelPatcher takes model, load_device, "
+        "offload_device, size and weight_inplace_update, and no fast_disk, a newer "
+        "ComfyUI's weight streaming from fast storage. Without the argument the "
+        "weights load the way every other model's do here. With both lines out, all "
+        "six of the pack's nodes registered on v0.30.2 and a synthetic MOSS DiT ran "
+        "through its loader and a forward pass (2026-10-24).",
+    ),
 ]
 
 

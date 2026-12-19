@@ -86,7 +86,7 @@ scripts/publish_image.sh 0.1.2
 scripts/publish_image.sh 0.1.2 --dry
 ```
 
-We build locally, not in CI. The image is about 28GB (`docker images`, 0.1.10, 2026-10-06, 27,977,462,644 bytes by `docker inspect`; the 0.1.5 build from a warm cache took 10 minutes on the reference machine, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, and 0.1.10, which rebuilt the layers from the node patches on, in 7). A hosted runner has only
+We build locally, not in CI. The image is about 28GB (`docker images`, 0.1.12, 2026-10-24, 28,038,336,114 bytes by `docker inspect`; the 0.1.5 build from a warm cache took 10 minutes on the reference machine, 0.1.6 and 0.1.7, which each changed one graph, built, smoke-tested and pushed in 5 minutes, 0.1.9, which changed the last layers, in 7, 0.1.10, which rebuilt the layers from the node patches on, in 7, and 0.1.12, which added a node pack after the clone loop, built and smoke-tested in 36 s from a warm cache, with the push of its changed layers taking 6 minutes, 2026-10-24). A hosted runner has only
 about 14GB free on the disk Docker stores images on, so the build dies partway
 through the CUDA layers with `no space left on device`.
 
@@ -120,6 +120,7 @@ because only the empty host folder case runs the seeding.
 | `COMFY_URL` | Where the server answers. Defaults to `http://127.0.0.1:8188`. |
 | `HF_TOKEN` | For the gated weight group. |
 | `ASSET_ENGINE_FETCH_MODELS` | Set to 1 to have the container fetch missing weights on boot. |
+| `ASSET_ENGINE_FETCH_GROUPS` | The `models.json` groups the boot check covers, and fetches when `ASSET_ENGINE_FETCH_MODELS` is 1, separated by spaces or commas. `core` when unset. Name a group only if you accept its models' licences, which bind you from download: `core krea2` takes Krea 2 on its revenue-capped terms. A name `fetch_models.py` does not know is refused. Image 0.1.11 and later. |
 | `ASSET_ENGINE_CONTROLNET_AUX` | 1 by default: fetch comfyui_controlnet_aux from GitHub on boot, since the image may not carry it. 0 skips it, and Pose Transfer with it. |
 | `ASSET_ENGINE_UNIRIG_ENV` | 1 by default: build UniRig's own environment on boot if it is missing or fails its check, about 10GB into the `unirig-home` volume. 0 skips it, and every UniRig node with it. |
 

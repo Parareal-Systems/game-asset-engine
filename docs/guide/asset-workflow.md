@@ -21,13 +21,22 @@ by the owner, and the prompt for each of its seven flows was captured and checke
 the same way; it has not been run here.
 :::
 
-Two graphs are made for the editor rather than for `run_workflow.py`, and both
-open from the sidebar under **Workflows**:
+Four graphs are made for the editor rather than for `run_workflow.py`, and all
+four open from the sidebar under **Workflows**:
 
 - **`asset_workflow.json`** is the pipeline in one graph: the prompts at the
   top, panels that switch stages on and off, one at a time for alternatives, a
   row of pickers for picking a run up at any stage, and every stage from
   concept to a rig and a video, wired so that each one hands over to the next.
+- **`krea_workflow.json`** is the image and video half of that pipeline with
+  Krea 2 Turbo painting the concept, plain or from a style reference, then
+  Qwen-Image-Edit 2509 and Wan 2.2. Same panels, pickers and pauses. Krea 2's
+  licence is free for commercial use only under 1 million dollars of company
+  revenue a year: see [below](#krea-workflow-json).
+- **`moss_workflow.json`** is that half again with MOSS-Image SFT painting the
+  concept, OpenMOSS's text-to-image model for rendered text and layout, then
+  the same Qwen-Image-Edit 2509 and Wan 2.2 stages. Every stage of it is
+  Apache-2.0: see [below](#moss-workflow-json).
 - **`complete_workflow.json`** is the owner's image and video graph on Phr00t's
   Qwen-Image-Edit Rapid AIO merge and Wan 2.2, one flow at a time off a shared
   image and prompt.
@@ -116,6 +125,12 @@ the take you choose. The server runs it only when something below it is on, so:
   expect one.
 - The takes are the stage's saved files, so a take you did not choose is still
   there for the Stage inputs row later.
+- A lone take is selected already when the window opens: cg-image-filter's
+  `popup.js` picks the first image when there is exactly one. With **Takes** at
+  1, press **Send** without clicking; clicking the take deselects it, and Send
+  is then greyed out. On 2026-10-24 a scripted click on a single take left
+  `moss_workflow.json` waiting at its Edit pick for 40 minutes, until a cancel
+  ended the queue.
 - Click exactly one. In the run under [Measured runs](#measured-runs), driven
   from a script, the window already held the first take as picked before
   anything was clicked, for a reason not found, and reported both as picked
@@ -310,6 +325,10 @@ scripts/build_presets.py
 scripts/build_asset_workflow.py --check
 ```
 
+The same command rebuilds [`krea_workflow.json`](#krea-workflow-json) and
+[`moss_workflow.json`](#moss-workflow-json); `--graph asset_workflow` builds
+this one alone.
+
 It needs a running server, because the order of every node's values in the
 editor's format is only knowable from `/object_info`, as for
 `scripts/api_to_ui.py`. `--check` puts every value back on its name and compares
@@ -430,6 +449,278 @@ queued on 2026-10-02 from the captured prompts.
   It is fixed in `scripts/api_to_ui.py`, which this graph's builder shares, and
   [Workflows](/reference/workflows#editing-graphs-in-the-comfyui-editor) records
   the five older editor graphs it had also broken.
+
+## krea_workflow.json
+
+::: tip Status: Concept run on its own on 2026-10-10; the graph checked in the editor, not queued
+`txt2img_krea2.json`, the base graph of Stage 1, ran on the reference machine
+on 2026-10-10. `txt2img_krea2_style.json` ran out of memory there, and the graph
+itself has not been queued. The figures are under
+[Measured on the 16 GB card](#measured-on-the-16-gb-card).
+:::
+
+The image and video half of the pipeline, as `complete_workflow.json` is, with
+[Krea 2](/guide/licensing#krea-2) Turbo painting the concept. Krea publishes no
+open model for editing or for image to video, so the Edit and Animate stages are
+the ones in `asset_workflow.json`.
+
+| Stage | Base graph | Does |
+|---|---|---|
+| 0. Your image | none | Starts from concept art you already have |
+| 1. Concept | `txt2img_krea2.json` | Krea 2 Turbo, 8 steps, from the prompt |
+| 1. Concept, styled | `txt2img_krea2_style.json` | The same, painted in the style of the image in its **Style Reference** node. A style match, not an edit. Ran out of memory on the 16 GB card |
+| 2. Edit | `img_edit_qwen.json` | Qwen-Image-Edit 2509 |
+| 3. Animate | `img2video_wan22.json` | Wan 2.2, five seconds at 480x640 |
+
+It works as `asset_workflow.json` does: **Prompt** feeds both Concept stages,
+**Edit instruction** Stage 2 and **Motion prompt** Stage 3. The two Concept
+stages share a panel that lets one at a time be on. Each stage takes its input
+from the nearest stage above it that is on, a stage with a stage below it on
+pauses for you to [pick a take](#picking-a-take), and the **Stage inputs** row
+holds a picker for Edit and one for Animate. Only Concept is on when it opens,
+and **Takes** opens at 1, because two Krea images at once ran out of memory on
+the 16 GB card.
+Stage images save to the top of `output/` as `krea_<stage>_NNNNN_.png`, and the
+video under `output/video/`. Its node ids start at 20000 and its link ids at
+200000, a range no other graph here uses, so the
+[relay warning](#asset-workflow-json) above cannot reach between it and
+`asset_workflow.json`; `complete_workflow.json`, numbered from 1, can still be
+reached by its relays, so open each graph in its own tab.
+
+### What it needs
+
+Image 0.1.11 is the first to carry it and its two Krea base graphs; an editor
+volume from an older image gains them on the first start, since their names are
+new. No node pack beyond those `asset_workflow.json` needs. The weights:
+
+```sh
+scripts/fetch_models.py --download --group krea2 --group qwen_edit --group qwen --group wan_i2v
+```
+
+`krea2` is about 18GB in the fetcher's units: Krea 2 Turbo's int8 ConvRot weights
+(12.6GB), its Qwen3-VL 4B encoder (4.9GB), ostris's style reference LoRA and the
+Qwen VAE. The Edit stage needs `qwen_edit` and the `qwen` group's text encoder,
+and Animate needs `wan_i2v`. Downloading the Krea weights binds you to the Krea 2
+Community License, whether or not the download page asks. The packaged container
+fetches them itself on boot with `ASSET_ENGINE_FETCH_MODELS=1` and
+`ASSET_ENGINE_FETCH_GROUPS` naming the groups
+([running the image](/guide/running-the-image)).
+
+### Licences
+
+Read [Krea 2](/guide/licensing#krea-2) before shipping anything the Concept
+stages make. In short:
+
+- **Krea 2 Turbo, its encoder and the style LoRA**: commercial use of the model
+  and of what it makes only while your company, affiliates included, earns under
+  1 million dollars a year. Past that you must stop commercial use, of the
+  outputs too, until Krea grants an enterprise licence. Krea may end the licence
+  for any reason on 30 days' notice, and it requires content filtering, which
+  here means looking at every image before it ships.
+- **Qwen-Image-Edit 2509 and Wan 2.2**: Apache-2.0. Your image, through Edit, to
+  Animate never touches Krea.
+
+### Measured on the 16 GB card
+
+On 2026-10-10, on image 0.1.11, with the server's own timings and VRAM read by
+`nvidia-smi` every half second:
+
+| Graph | Size | Result |
+|---|---|---|
+| `txt2img_krea2.json` | 864x1152, the graph's size | 22.3 s, 8 steps at 2.43 s each, peak 15,786 MiB of 16,066 |
+| `txt2img_krea2.json` | 1024x1024 | 27.9 s, 2.62 s a step, peak 15,678 MiB |
+| `txt2img_krea2.json` | 1104x1472 | Out of GPU memory in the sampler |
+| `txt2img_krea2.json` | 864x1152, a batch of two | Out of GPU memory |
+| `txt2img_krea2_style.json` | 864x1152, and 672x896 | Out of GPU memory in the sampler, both |
+| `txt2img_krea2_style.json` | 864x1152, server started with `--reserve-vram 2`, then 4 | Out of GPU memory sooner, merging the LoRA into the int8 weights |
+| `txt2img_krea2_style.json` | 864x1152, on Comfy-Org's fp8 weights in place of int8 | Out of GPU memory merging the LoRA into the fp8 weights |
+
+Both times include loading the 4,999 MB encoder and the 12,867 MB int8 weights,
+which the server log shows loaded whole. The weights fill most of the card,
+which is why 1104x1472, a second image in the batch, or a style reference, whose
+latent the encoder scales to about a megapixel and adds to every step, do not
+fit. A larger `--reserve-vram` makes the server load only part of the model,
+but for the style reference that moved the failure rather than curing it: the
+LoRA is merged into the weights as they load, each patched int8 weight becomes a
+float32 copy on the card, and the log shows `ERROR lora
+diffusion_model.blocks.25.mlp.down.weight Allocation on device`. At that point
+PyTorch had 7,308 MiB allocated at its peak and 9,600 MiB reserved, far short of
+the card, so the cause is not simply room; it was not found. The fp8 weights,
+`krea2_turbo_fp8_scaled.safetensors`, in place of int8 and at the usual flags,
+failed in the same merge, as it converted each patched weight back to fp8, with
+the 4,999 MB text encoder still on the card: 10,556 MiB allocated at the peak,
+14,880 MiB reserved. Every attempt fails on merging a full-precision LoRA into
+quantised weights on a full card. The same flag was
+not tried for 1104x1472 or for two takes, and the compose file keeps its usual
+flags. The 864x1152 golem came out head to toe on a
+plain grey background, as the prompt asked.
+
+**Krea's encoder also reads images.** Its text encoder is Qwen3-VL 4B, a
+vision-language model, and ComfyUI's `TextGenerate` node takes an image. Given
+the golem and an instruction to describe it for a text-to-image prompt, with
+greedy decoding, it wrote an accurate paragraph about its stone, moss, pose,
+lighting and plain grey background in 15.0 s, peaking at 6,542 MiB. That was a
+test graph, not one in `workflows/api/`.
+
+### Checked, and not yet run
+
+On 2026-10-10, in the packaged container on image 0.1.10 (ComfyUI 0.30.2):
+
+- Both Krea base graphs passed `scripts/validate_workflows.py`, and their editor
+  copies `scripts/api_to_ui.py --check`. This graph passed
+  `scripts/build_asset_workflow.py --check`, and the rebuild left
+  `asset_workflow.json` byte for byte as it was.
+- It was opened in the editor, with the relay guard from the warning above, and
+  its panels driven through their own widgets for nine combinations of stages:
+  each Concept alone, Concept and Edit, Concept, styled with Edit and Animate,
+  Your image with Edit and with Edit and Animate, Edit alone, Animate alone, and
+  Concept and Animate. The prompt each would send was captured with the submit
+  call stubbed. In all nine every node the server knows passed
+  `scripts/validate_workflows.py`, which complained only of the Any Switch's
+  numbered inputs and the picker's `refresh`, as for `asset_workflow.json`; every
+  link resolved inside the prompt; and Edit and Animate read the stage above
+  that was on, or their picker when none was. Use Everywhere gave the Krea stages
+  the Qwen3-VL encoder and the Qwen VAE; Edit kept its own Qwen 2.5 VL encoder,
+  and Animate its umT5 and Wan VAE.
+- Switching **Concept, styled** on with a click, with Concept on, switched
+  Concept off.
+
+Not yet run: this graph itself, so whether a queue that runs Krea, then the
+19.0GB edit model, then Wan, fits the 31 GB host.
+
+## moss_workflow.json
+
+::: tip Status: run once from prompt to video on image 0.1.12 on 2026-10-24, and checked in the editor for seven combinations of stages
+The whole graph was queued from the editor with Concept, Edit and Animate on,
+and ran through in 14 min 19 s on the server's clock, picks included, on the
+reference machine. The figures are under Measured below.
+:::
+
+The image and video half of the pipeline, as `krea_workflow.json` is, with
+MOSS-Image SFT painting the concept: OpenMOSS's 5B text-to-image model, whose
+strengths are rendered text, English and Chinese, and layout control. OpenMOSS
+publishes no model for editing or for image to video, so the Edit and Animate
+stages are the ones in `asset_workflow.json`.
+
+| Stage | Base graph | Does |
+|---|---|---|
+| 0. Your image | none | Starts from concept art you already have |
+| 1. Concept | `txt2img_moss.json` | MOSS-Image SFT, 50 steps at cfg 3, from the prompt. Copy in double quotes is drawn as written |
+| 2. Edit | `img_edit_qwen.json` | Qwen-Image-Edit 2509 |
+| 3. Animate | `img2video_wan22.json` | Wan 2.2, five seconds at 480x640 |
+
+It works as `asset_workflow.json` does: **Prompt** feeds Stage 1, **Edit
+instruction** Stage 2 and **Motion prompt** Stage 3. One **Stages** panel
+switches the four stages, and only Concept is on when the graph opens. Each
+stage takes its input from the nearest stage above it that is on, a stage with a
+stage below it on pauses for you to [pick a take](#picking-a-take), and the
+**Stage inputs** row holds a picker for Edit and one for Animate. **Takes**
+opens at 1: one MOSS image at 864x1152 peaked at 11,208 MiB of the card's
+16,066, and two at once are not measured. Stage 1's negative prompt stays in
+the stage, holding the tags OpenMOSS recommends, and it steers, because cfg is
+3. No loader is shared between the three stages, so the graph has no Models
+group and no Use Everywhere node: every wire is drawn. Stage images save to the
+top of `output/` as `moss_<stage>_NNNNN_.png`, and the video under
+`output/video/`. Its node ids start at 30000 and its link ids at 300000, a range
+no other graph here uses.
+
+### What it needs
+
+Image 0.1.12 is the first to carry it, its base graph and OpenMOSS's loader
+pack, `moss-image`, which the Concept stage needs and no earlier image has; an
+editor volume from an older image gains the two graphs on the first start,
+since their names are new. The weights:
+
+```sh
+scripts/fetch_models.py --download --group moss --group qwen_edit --group qwen --group wan_i2v
+```
+
+`moss` is about 20GB by file size: the bf16 transformer folder from OpenMOSS's
+own repository (10.2GB), Comfy-Org's int8 ConvRot Qwen3.5 9B encoder (9.7GB)
+and the FLUX.2 VAE with the small decoder (0.25GB). Edit needs `qwen_edit` and
+the `qwen` group's text encoder, and Animate `wan_i2v`. The packaged container
+fetches them itself on boot with `ASSET_ENGINE_FETCH_MODELS=1` and
+`ASSET_ENGINE_FETCH_GROUPS` naming the groups
+([running the image](/guide/running-the-image)).
+
+### Licences
+
+Every stage is Apache-2.0: MOSS-Image SFT ("The model weights and bundled
+inference code are released under the Apache License, Version 2.0", its model
+card, read 2026-10-24), Alibaba's Qwen3.5-9B, Black Forest Labs' FLUX.2 VAE
+with the small decoder, OpenMOSS's loader nodes, Qwen-Image-Edit 2509 and Wan
+2.2. No revenue cap, no territory clause and no content filtering requirement
+anywhere in the graph. See [Licensing](/guide/licensing).
+
+### Measured on the 16 GB card
+
+**The whole graph, prompt to video.** On 2026-10-24, on image 0.1.12, the graph
+was queued from the editor with Concept, Edit and Animate on, Takes at 1, the
+default prompts, and each pick sent as soon as its window appeared. Host RAM
+and VRAM were read every two seconds (`free -m` and `nvidia-smi`), with 9.3 GB
+of the 31 GB host in use before the queue:
+
+| Stage | Took | VRAM peak | Host RAM in use, peak |
+|---|---|---|---|
+| 1. Concept, 864x1152, 50 steps | 99 s from the queue start to its saved image, loads included | 11,460 MiB | 11.9 GB |
+| 2. Edit, 20 steps | 140 s from the first pick to its saved image | 15,207 MiB | 19.8 GB |
+| 3. Animate, 480x640, 20 steps | 614 s from the second pick to the saved video | 14,800 MiB | 8.5 GB |
+| The queue | 859.9 s from `execution_start` to `execution_success` in `/history`, `Prompt executed in 00:14:19` in the log | 15,207 MiB | 19.8 GB, with 12.0 GB still available at that moment |
+
+So the three models in one queue fit the 31 GB host. The server log shows
+MOSS's encoder (8,061 MB) and DiT (9,694 MB) loaded whole, Qwen-Image-Edit's
+encoder (7,910 MB) whole and its diffusion model partially (13,073 MB on the
+card, 6,411 MB offloaded), and Wan's umT5 (6,419 MB) whole with each 14B
+expert partially (9,710 and 9,810 MB on the card, about 3.9 GB offloaded). The
+concept came out whole on its grey background with a faint ground shadow, as
+the base graph's run did. The default edit instruction, written for an
+armoured character, asks for a pauldron on a golem that has none, and
+Qwen-Image-Edit answered with a steel dome on its shoulder, which the walk
+cycle then carried. The video is 480x640 at 16 frames a second, saved as WebM
+and WebP with its last frame as a PNG.
+
+**Stage 1 on its own.** On 2026-10-24, on image 0.1.11 with the loader pack
+copied into the running container, with the server's own timings and VRAM
+read by `nvidia-smi` every half second:
+
+| Graph | Size | Result |
+|---|---|---|
+| `txt2img_moss.json` | 864x1152, the graph's size | 84.9 s with every load from disk included, 50 steps at 1.57 s each, peak 11,208 MiB of 16,066 |
+
+The DiT loaded whole (9,694 MB in the server log) after the text encoder
+(8,061 MB) was unloaded, and the peak left 4,858 MiB of the card unused, so a
+2M-pixel canvas and two takes at once are worth trying; neither is measured,
+and nor is a layout JSON prompt. The golem came out head to feet on the grey
+background, with a faint ground shadow the prompt asked not to have.
+
+### Checked, and run
+
+On 2026-10-24, in the packaged container on image 0.1.11 with the pack copied
+in, then on image 0.1.12 (ComfyUI 0.30.2 in both):
+
+- `txt2img_moss.json` passed `scripts/validate_workflows.py`, and its editor
+  copy `scripts/api_to_ui.py --check`. This graph passed
+  `scripts/build_asset_workflow.py --check`: 69 nodes, 85 links, 6 groups,
+  every value back on its name, and the rebuild left `asset_workflow.json` and
+  `krea_workflow.json` byte for byte as they were.
+- It was opened in the editor (frontend 1.47.12) in a fresh tab, so no relay
+  from another graph was running, and its panel driven through its own widgets
+  for seven combinations of stages: Concept alone, Concept and Edit, Concept,
+  Edit and Animate, Your image and Edit, Edit alone, Animate alone, and Concept
+  and Animate. The prompt each would send was captured with the submit call
+  stubbed. In all seven every link resolved inside the prompt; Edit and Animate
+  read the stage above that was on, or their picker when none was; a picker was
+  in the prompt only when its stage was on with nothing above it; and
+  `scripts/validate_workflows.py` complained only of the Any Switch's numbered
+  inputs and the pickers' `refresh`, as for the two graphs above. The nodes the
+  server would run came to 20 for Concept alone, 33 with Edit and 50 with
+  Animate too.
+- It was queued from the editor on 0.1.12 with all three stages on, and ran
+  through: see Measured above. A first attempt stalled at the Edit stage's
+  pick, because the script driving it clicked the lone take, which the window
+  had already selected, and so deselected it; the queue waited at the filter,
+  with its concept and its edit saved, until a cancel ended it 40 minutes
+  later. The second attempt sent each pick without clicking and ran through.
 
 ## complete_workflow.json
 

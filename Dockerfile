@@ -247,6 +247,23 @@ RUN set -eux; \
         git -C "/app/custom_nodes/$dir" checkout "$ref"; \
     done
 
+# OpenMOSS's own loader nodes for MOSS-Image, the model behind txt2img_moss.json.
+# Native MOSS-Image support is ComfyUI v0.42.0's, out of reach of the v0.30.2
+# pin above; this pack re-implements the DiT on ComfyUI's own ops and reuses
+# ComfyUI's Qwen3.5 text encoder, and needs two lines from a newer ComfyUI
+# patched out, which scripts/patch_nodes.py does below.  It lives in a folder
+# of the model's repository, comfyui/moss-image, so the clone is blobless and
+# sparse and only that folder is kept: a full clone is 86MB of paper and
+# showcase images (GitHub's size for the repository, 2026-10-24).  Apache-2.0,
+# with the licence text in the folder, and no Python requirements of its own
+# (pyproject.toml: dependencies = []).  Head of main on 2026-10-24.
+ARG MOSS_IMAGE_REF=52b87fca23acedc399d062d593bec388aee9926a
+RUN git clone --filter=blob:none --no-checkout https://github.com/OpenMOSS/MOSS-Image.git /tmp/moss-image && \
+    git -C /tmp/moss-image sparse-checkout set comfyui/moss-image && \
+    git -C /tmp/moss-image checkout ${MOSS_IMAGE_REF} && \
+    cp -r /tmp/moss-image/comfyui/moss-image /app/custom_nodes/moss-image && \
+    rm -rf /tmp/moss-image
+
 # Their Python deps, so the offline profile has everything it needs.  Failures
 # are tolerated one pack at a time: a node that cannot install its extras is a
 # missing node category, not a broken image.
