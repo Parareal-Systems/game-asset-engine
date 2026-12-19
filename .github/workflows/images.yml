@@ -38,7 +38,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: Parareal-Systems/.github/.github/workflows/container-image.yml@image-labels
+    uses: Parareal-Systems/.github/.github/workflows/container-image.yml@main
     with:
       image: game-asset-engine-comfy
       description: ComfyUI with the Asset Engine's node packs, workflows and scripts. Model weights are not included.
