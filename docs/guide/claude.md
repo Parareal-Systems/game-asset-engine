@@ -10,14 +10,14 @@ First add the repo as a marketplace, then install the plugin.
 **In Claude Code:**
 
 ```
-/plugin marketplace add Xander-Rudolph/game-asset-engine
+/plugin marketplace add Parareal-Systems/game-asset-engine
 /plugin install game-asset-engine@game-asset-engine
 ```
 
 **Or from the command line:**
 
 ```sh
-claude plugin marketplace add Xander-Rudolph/game-asset-engine
+claude plugin marketplace add Parareal-Systems/game-asset-engine
 claude plugin install game-asset-engine@game-asset-engine --scope user
 ```
 

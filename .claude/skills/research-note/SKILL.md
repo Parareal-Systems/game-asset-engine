@@ -11,7 +11,7 @@ The writing, evidence and licence rules are in `CLAUDE.md`. Follow them; this sk
 
 Take the shape from `docs/reference/lip-sync.md`, `docs/reference/source-filmmaker.md` and `docs/reference/daz-genesis.md`:
 
-- Straight under the title, `::: tip Status: researched on <date>`. Say what was run and where (host or container), what was only read, and that nothing proposed is built. End it with a link to the register on GitHub, in the `https://github.com/Xander-Rudolph/game-asset-engine/blob/main/research/claims/<note>.json` form the three notes use, because the site does not serve `research/`.
+- Straight under the title, `::: tip Status: researched on <date>`. Say what was run and where (host or container), what was only read, and that nothing proposed is built. End it with a link to the register on GitHub, in the `https://github.com/Parareal-Systems/game-asset-engine/blob/main/research/claims/<note>.json` form the three notes use, because the site does not serve `research/`.
 - The answer in brief next, then the body.
 - A `## Licences` section (the heading may carry a subtitle), with weights, code, content and assets, generated output and hosted-service terms kept apart, each dated. Establish every licence claim with the `licence-audit` skill.
 - Then `## What not to do`, `## What to build`, `## Honest uncertainty` and `## Sources worth reading`.

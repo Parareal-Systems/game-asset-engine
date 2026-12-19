@@ -17,44 +17,33 @@ concurrency:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # VitePress reads the git history to show when a page last changed.
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm install
-      - run: npm run docs:build
-      # Pages has to be switched on once, by a repo admin, before this can
-      # deploy: Settings > Pages > Source: GitHub Actions, or
-      #   gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow
-      # Until then this step fails with "Get Pages site failed ... Not Found".
-      # The action's enablement input is left off on purpose. It cannot switch
-      # Pages on with the default token, and only swaps that error for "Create
-      # Pages site failed ... Resource not accessible by integration".
-      # Pages on a private repo also needs a paid plan, and the site is public
-      # even then: only GitHub Enterprise Cloud publishes one privately
-      # (GitHub's Pages docs, read 2026-10-09). For a private project's docs,
-      # build without deploying: docs/guide/troubleshooting.md has the steps.
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
+    uses: Parareal-Systems/.github/.github/workflows/node-site.yml@main
+    with:
+      node-version: "22"
+      # VitePress reads the git history to show when a page last changed.
+      fetch-depth: 0
+      install: npm install
+      commands: npm run docs:build
+      site: docs/.vitepress/dist
 
   deploy:
     needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
-    steps:
-      - id: deploy
-        uses: actions/deploy-pages@v4
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Pages has to be switched on once, by a repo admin, before this can
+    # deploy: Settings > Pages > Source: GitHub Actions, or
+    #   gh api -X POST repos/OWNER/REPO/pages -f build_type=workflow
+    # Until then this step fails with "Get Pages site failed ... Not Found".
+    # The action's enablement input is left off on purpose. It cannot switch
+    # Pages on with the default token, and only swaps that error for "Create
+    # Pages site failed ... Resource not accessible by integration".
+    # Pages on a private repo also needs a paid plan, and the site is public
+    # even then: only GitHub Enterprise Cloud publishes one privately
+    # (GitHub's Pages docs, read 2026-10-09). For a private project's docs,
+    # build without deploying: docs/guide/troubleshooting.md has the steps.
+    permissions:
+      pages: write
+      id-token: write
+    uses: Parareal-Systems/.github/.github/workflows/pages-deploy.yml@main

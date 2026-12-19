@@ -13,7 +13,7 @@ The background (other mouth-shape sets, other aligners, how 2D games play
 portraits, and which voices may ship) is in the research note
 [lip sync and talking portraits](/reference/lip-sync). The Rhubarb
 measurements, with a script that reruns them, are in
-[research/experiments/rhubarb](https://github.com/Xander-Rudolph/game-asset-engine/blob/main/research/experiments/rhubarb/README.md)
+[research/experiments/rhubarb](https://github.com/Parareal-Systems/game-asset-engine/blob/main/research/experiments/rhubarb/README.md)
 on GitHub.
 
 ## What you end up with
@@ -70,7 +70,7 @@ Every line tested here was a human recording from LibriSpeech test-clean,
 which [openslr.org/12](https://www.openslr.org/12/) gave as
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) when read on
 2026-09-16; the attribution is in the experiment's
-[README](https://github.com/Xander-Rudolph/game-asset-engine/blob/main/research/experiments/rhubarb/README.md#the-audio-its-licence-and-attribution).
+[README](https://github.com/Parareal-Systems/game-asset-engine/blob/main/research/experiments/rhubarb/README.md#the-audio-its-licence-and-attribution).
 A male reader played on a female portrait tests timing and nothing else, and
 none of it ships. No synthetic voice has been through Rhubarb in this repo.
 
