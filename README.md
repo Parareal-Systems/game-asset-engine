@@ -7,7 +7,7 @@ ComfyUI in Docker with the 3D, rigging and animation node packs on top, plus the
 scripts, prompt libraries, drop in workflows and Claude Code skills to drive the
 whole thing from a terminal.
 
-**[Read the guides](https://parareal-systems.github.io/game-asset-engine/)**
+**[Read the guides](https://parareal.systems/game-asset-engine/)**
 
 ```
 "a mossy stone golem"
@@ -88,7 +88,7 @@ scripts/decimation_report.py output/mesh/asset.glb --sprite 128
 
 Reports how far the surface moved, how much of the outline was lost, and how far
 the texture drifted, at each face budget, rendered from the camera your game
-uses. [What the numbers say](https://parareal-systems.github.io/game-asset-engine/guide/decimation).
+uses. [What the numbers say](https://parareal.systems/game-asset-engine/guide/decimation).
 
 ## Using this with Claude
 
@@ -177,7 +177,7 @@ finished art direction looks like. Nothing in the default path reads from it.
 This repo has its own MCP server, so a client with no shell can drive the
 pipeline: engine health, graphs, the queue, sprite sheets, rigs and lip sync.
 It is registered by hand, in one command, and never ships in the plugin.
-[How to register it](https://parareal-systems.github.io/game-asset-engine/guide/mcp).
+[How to register it](https://parareal.systems/game-asset-engine/guide/mcp).
 
 `.mcp.json` declares the third-party servers this repo expects. Keys come from
 the environment, never the repo:
@@ -215,17 +215,17 @@ It deploys to GitHub Pages on every push to `main`.
 
 | Page | For |
 |---|---|
-| [Install and first run](https://parareal-systems.github.io/game-asset-engine/guide/install) | Getting it running |
-| [Make your first asset](https://parareal-systems.github.io/game-asset-engine/guide/first-asset) | Ten minutes, end to end |
-| [The MCP server](https://parareal-systems.github.io/game-asset-engine/guide/mcp) | Driving the pipeline from a client that has no shell |
-| [Facings and camera angles](https://parareal-systems.github.io/game-asset-engine/guide/facings) | Why a sprite faces the wrong way |
-| [Face counts and decimation](https://parareal-systems.github.io/game-asset-engine/guide/decimation) | How much geometry you actually need |
-| [Rigging](https://parareal-systems.github.io/game-asset-engine/guide/rigging) | Including heavy and scanned meshes |
-| [Ground and terrain](https://parareal-systems.github.io/game-asset-engine/guide/terrain) | Tileable textures, and four ways to get seams wrong |
-| [Music](https://parareal-systems.github.io/game-asset-engine/guide/music) | Licence-clear music that loops without a seam |
-| [Talking portraits](https://parareal-systems.github.io/game-asset-engine/guide/talking-portraits) | Mouth shapes for a dialogue portrait, timed to a voice line |
-| [Daz figures](https://parareal-systems.github.io/game-asset-engine/guide/daz-figures) | A Genesis figure in Blender, its visemes rendered, and what its licence lets ship |
-| [Licensing](https://parareal-systems.github.io/game-asset-engine/guide/licensing) | Read before shipping anything |
+| [Install and first run](https://parareal.systems/game-asset-engine/guide/install) | Getting it running |
+| [Make your first asset](https://parareal.systems/game-asset-engine/guide/first-asset) | Ten minutes, end to end |
+| [The MCP server](https://parareal.systems/game-asset-engine/guide/mcp) | Driving the pipeline from a client that has no shell |
+| [Facings and camera angles](https://parareal.systems/game-asset-engine/guide/facings) | Why a sprite faces the wrong way |
+| [Face counts and decimation](https://parareal.systems/game-asset-engine/guide/decimation) | How much geometry you actually need |
+| [Rigging](https://parareal.systems/game-asset-engine/guide/rigging) | Including heavy and scanned meshes |
+| [Ground and terrain](https://parareal.systems/game-asset-engine/guide/terrain) | Tileable textures, and four ways to get seams wrong |
+| [Music](https://parareal.systems/game-asset-engine/guide/music) | Licence-clear music that loops without a seam |
+| [Talking portraits](https://parareal.systems/game-asset-engine/guide/talking-portraits) | Mouth shapes for a dialogue portrait, timed to a voice line |
+| [Daz figures](https://parareal.systems/game-asset-engine/guide/daz-figures) | A Genesis figure in Blender, its visemes rendered, and what its licence lets ship |
+| [Licensing](https://parareal.systems/game-asset-engine/guide/licensing) | Read before shipping anything |
 
 ## Licensing, briefly
 
@@ -236,7 +236,7 @@ rendering its output to a 2D sprite does not sidestep that.
 
 There is a route through this pipeline with no conditions at all, and it is the
 default in the walkthrough. See
-[licensing](https://parareal-systems.github.io/game-asset-engine/guide/licensing).
+[licensing](https://parareal.systems/game-asset-engine/guide/licensing).
 
 ## Credits
 

@@ -97,7 +97,7 @@ Register it with one command, and read
 Docker socket and socket access is root on the host:
 
 ```sh
-claude mcp add-json asset-engine "$(curl -fsSL https://parareal-systems.github.io/game-asset-engine/mcp/asset-engine.json)"
+claude mcp add-json asset-engine "$(curl -fsSL https://parareal.systems/game-asset-engine/mcp/asset-engine.json)"
 ```
 
 ::: warning Why it is registered by hand rather than shipped in the plugin

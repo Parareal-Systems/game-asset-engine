@@ -88,7 +88,7 @@ voice as well as the mouths.
 - **A recording** needs the rights to ship that performance.
 - **Text-to-speech:** check the model and the voice against
   `docs/reference/lip-sync.md`, "Text-to-speech whose lines may ship"
-  (<https://parareal-systems.github.io/game-asset-engine/reference/lip-sync#text-to-speech-whose-lines-may-ship>).
+  (<https://parareal.systems/game-asset-engine/reference/lip-sync#text-to-speech-whose-lines-may-ship>).
   XTTS-v2, Fish Speech without Fish Audio's written licence, F5-TTS's
   pretrained weights and Piper's lessac voice may not be used in a game that
   is sold, and an unsettled entry is not allowed either. Those tables were
