@@ -302,11 +302,11 @@ run("scripts/cleanup.py")
     md("""
 ## Where to go next
 
-- [Face counts and decimation](https://parareal-systems.github.io/game-asset-engine/guide/decimation) for what a budget really costs
-- [Facings and camera angles](https://parareal-systems.github.io/game-asset-engine/guide/facings) if a sprite faces the wrong way
-- [Rigging](https://parareal-systems.github.io/game-asset-engine/guide/rigging) for heavy meshes and weight transfer
-- [Ground and terrain](https://parareal-systems.github.io/game-asset-engine/guide/terrain) for tileable textures
-- [Licensing](https://parareal-systems.github.io/game-asset-engine/guide/licensing) before you ship anything
+- [Face counts and decimation](https://parareal.systems/game-asset-engine/guide/decimation) for what a budget really costs
+- [Facings and camera angles](https://parareal.systems/game-asset-engine/guide/facings) if a sprite faces the wrong way
+- [Rigging](https://parareal.systems/game-asset-engine/guide/rigging) for heavy meshes and weight transfer
+- [Ground and terrain](https://parareal.systems/game-asset-engine/guide/terrain) for tileable textures
+- [Licensing](https://parareal.systems/game-asset-engine/guide/licensing) before you ship anything
 
 To clear the notebook's working files:
 
