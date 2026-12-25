@@ -190,7 +190,7 @@ locally, resolve it before you do.
    before publishing for anyone who will use the image commercially.
 7. **Check that comfyui_controlnet_aux is still left out.**
    `docker run --rm --entrypoint ls <image> /app/custom_nodes` must not list it
-   ([above](#five-node-packs-added-for-complete-workflow-json)).
+   ([above](#seven-node-packs-added-for-complete-workflow-json-asset-workflow-json-and-txt2img-moss-json)).
 
 ## What is still unresolved
 
